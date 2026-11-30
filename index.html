@@ -353,27 +353,8 @@ img { max-width: 100%; }
     </div>
   </header>
 
-  <!-- HOME: shown after the password -->
-  <section class="view" id="v-home">
-    <div class="home-grid">
-      <button type="button" class="tile" data-go="gold">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
-        <span class="txt"><b>MJ Calculator</b><span>Gold, Silver bills and exchange</span></span>
-      </button>
-      <button type="button" class="tile" data-go="stock">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-        <span class="txt"><b>Stock</b><span>Boxes out / in, missing weight, reports</span></span>
-      </button>
-      <button type="button" class="tile" data-go="dash">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
-        <span class="txt"><b>Dashboard</b><span>Bills printed and stock at a glance</span></span>
-      </button>
-    </div>
-  </section>
-
   <!-- CALCULATOR -->
-  <section class="view" id="v-calc" hidden>
-    <div class="topbar"><button type="button" class="back" data-go="home">← Home</button><h1>MJ Calculator</h1></div>
+  <section class="view" id="v-calc">
   <div class="tabs" role="tablist" aria-label="Metal">
     <button type="button" class="tab" role="tab" id="tab-gold" data-tab="gold" aria-controls="gold" aria-selected="true"><span class="dot"></span>Gold</button>
     <button type="button" class="tab" role="tab" id="tab-silver" data-tab="silver" aria-controls="silver" aria-selected="false"><span class="dot"></span>Silver</button>
@@ -619,126 +600,6 @@ img { max-width: 100%; }
 
   </section>
 
-  <!-- STOCK -->
-  <section class="view" id="v-stock" hidden>
-    <div class="topbar"><button type="button" class="back" data-go="home">← Home</button><h1>Stock</h1></div>
-    <div class="stabs" role="tablist" aria-label="Stock">
-      <button type="button" class="stab" role="tab" data-st="entry" aria-selected="true">Entry</button>
-      <button type="button" class="stab" role="tab" data-st="report" aria-selected="false">Report</button>
-      <button type="button" class="stab" role="tab" data-st="boxes" aria-selected="false">Boxes</button>
-    </div>
-    <div class="notice err" id="st-msg" hidden></div>
-
-    <div class="spanel" id="st-entry">
-      <section class="card">
-        <h2>Taking Out from Store Room</h2>
-        <div class="field">
-          <label class="eyebrow" for="eo-box">Box</label>
-          <select id="eo-box" class="bigsel"></select>
-        </div>
-        <div class="field">
-          <label class="eyebrow" for="eo-wt">Stock weight</label>
-          <div class="inputbox"><input type="number" id="eo-wt" inputmode="decimal" min="0" step="0.001" placeholder="0.000"><span class="post">g</span></div>
-        </div>
-        <button type="button" class="btn st-save" id="eo-save">Save · Take Out</button>
-        <div class="res" id="eo-res" hidden></div>
-      </section>
-
-      <section class="card">
-        <h2>Sending Back to Store Room</h2>
-        <div class="field">
-          <label class="eyebrow" for="ei-box">Box</label>
-          <select id="ei-box" class="bigsel"></select>
-        </div>
-        <div class="stats" id="ei-info" hidden style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-        <div class="field">
-          <label class="eyebrow" for="ei-wt">Stock weight</label>
-          <div class="inputbox"><input type="number" id="ei-wt" inputmode="decimal" min="0" step="0.001" placeholder="0.000"><span class="post">g</span></div>
-        </div>
-        <button type="button" class="btn st-save" id="ei-save">Save · Send Back</button>
-        <div class="res" id="ei-res" hidden></div>
-      </section>
-
-      <section class="card">
-        <h2>Out Right Now</h2>
-        <div class="rlist" id="en-out"></div>
-      </section>
-    </div>
-
-    <div class="spanel" id="st-report" hidden>
-      <section class="card">
-        <h2>Stock Report</h2>
-        <div class="quick noprint">
-          <button type="button" class="sbtn light" data-range="today">Today</button>
-          <button type="button" class="sbtn light" data-range="7">Last 7 days</button>
-          <button type="button" class="sbtn light" data-range="month">This month</button>
-          <button type="button" class="sbtn light" data-range="all">All</button>
-        </div>
-        <div class="rfilter">
-          <input type="date" id="rp-from" aria-label="From date">
-          <input type="date" id="rp-to" aria-label="To date">
-          <select id="rp-box" aria-label="Box"><option value="">All boxes</option></select>
-          <select id="rp-metal" aria-label="Metal"><option value="">Gold + Silver</option><option value="gold">Gold</option><option value="silver">Silver</option></select>
-        </div>
-        <div class="kpis" id="rp-kpis"></div>
-        <div class="rlist" id="rp-list"></div>
-        <div class="actions noprint">
-          <button type="button" class="btn" id="rp-copy">Copy Report for WhatsApp</button>
-          <button type="button" class="btn ghost" id="rp-print">Print</button>
-        </div>
-        <div class="toast" id="rp-toast" role="status"></div>
-        <textarea class="copyFallback" id="rp-fb" rows="10" hidden readonly></textarea>
-      </section>
-    </div>
-
-    <div class="spanel" id="st-boxes" hidden>
-      <section class="card">
-        <h2>Add a Box</h2>
-        <p class="sub-h">Add each product box once. After that, just pick it in Entry.</p>
-        <div class="sform">
-          <input type="text" id="st-newName" placeholder="Box name, e.g. Gold Chain Box" maxlength="60">
-          <select id="st-newMetal"><option value="gold">Gold</option><option value="silver">Silver</option></select>
-          <button type="button" class="sbtn" id="st-add">Add Box</button>
-        </div>
-      </section>
-      <section class="card">
-        <h2>All Boxes</h2>
-        <p class="sub-h" id="st-count">Loading…</p>
-        <div class="rlist" id="st-list"></div>
-      </section>
-    </div>
-  </section>
-  <!-- DASHBOARD (common: bills + stock) -->
-  <section class="view" id="v-dash" hidden>
-    <div class="topbar"><button type="button" class="back" data-go="home">← Home</button><h1>Dashboard</h1></div>
-    <div class="notice err" id="dv-msg" hidden></div>
-    <div class="spanel">
-      <p class="sub-h">Bills</p>
-      <div class="kpis" id="dv-kpis"></div>
-      <section class="card">
-        <h2>This Month by Type</h2>
-        <div style="overflow-x:auto"><table class="btable" id="dv-types"></table></div>
-      </section>
-      <section class="card">
-        <h2>Recent Bills</h2>
-        <div class="rlist" id="dv-list"></div>
-      </section>
-      <p class="sub-h">Stock</p>
-      <div class="kpis" id="db-kpis"></div>
-      <section class="card">
-        <h2>Boxes Out Right Now</h2>
-        <div class="rlist" id="db-out"></div>
-      </section>
-      <section class="card">
-        <h2>Recent Differences</h2>
-        <div class="rlist" id="db-diff"></div>
-      </section>
-      <section class="card">
-        <h2>This Month by Box</h2>
-        <div style="overflow-x:auto"><table class="btable" id="db-table"></table></div>
-      </section>
-    </div>
-  </section>
 </div>
 
 <dialog class="pb" id="pb-dlg">
@@ -1037,167 +898,7 @@ img { max-width: 100%; }
 
   $('s-prod').addEventListener('change', () => { prod = $('s-prod').value; render(); });
 
-  // ---------- STOCK: boxes are added once; then Entry = pick metal → Take Out / Sold / Return → pick box → weight ----------
-  const ST = { boxes: [], trips: [], ok: false, busy: false, metal: 'gold', type: 'out' };
-  const g3 = (n) => (Number(n) || 0).toLocaleString('en-IN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' g';
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const when = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  const timeOnly = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-  const dayKey = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-  const sumSold = (t) => t.sales.reduce((s, x) => s + x.weight, 0);
-  const diffText = (d) => Math.abs(d) < 0.0005 ? 'OK ✓' : d < 0 ? g3(-d) + ' missing' : g3(d) + ' extra';
-  const diffCls = (d) => Math.abs(d) < 0.0005 ? 'ok' : d < 0 ? 'miss' : 'extra';
-  const openTrip = (boxId) => ST.trips.find((t) => t.boxId === boxId && !t.inAt);
-
-  function stMsg(text) { $('st-msg').hidden = !text; $('st-msg').innerHTML = text || ''; }
-
-  async function stLoad() {
-    try {
-      const r = await fetch('/api/stock', { cache: 'no-store' });
-      const d = await r.json().catch(() => ({}));
-      if (r.status === 503) { ST.ok = false; stMsg('<b>Stock storage is not connected yet.</b>'); stRender(); return; }
-      if (!r.ok) throw new Error(d.error || 'load');
-      ST.boxes = d.boxes || []; ST.trips = d.trips || []; ST.ok = true; stMsg(''); stRender();
-    } catch (e) { stMsg('Could not load stock. Check the internet and refresh.'); }
-  }
-
-  async function stDo(action, data, btn) {
-    if (ST.busy) return false;
-    ST.busy = true; if (btn) btn.disabled = true;
-    try {
-      const r = await fetch('/api/stock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action }, data)) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) { alert(d.error === 'storage-not-connected' ? 'Stock storage is not connected yet.' : (d.error || 'Could not save, try again')); return false; }
-      ST.boxes = d.boxes || []; ST.trips = d.trips || []; ST.ok = true; stMsg(''); stRender(); return true;
-    } catch (e) { alert('Could not save. Check the internet and try again.'); return false; }
-    finally { ST.busy = false; if (btn) btn.disabled = false; }
-  }
-
-  // ---- Entry: two simple forms (taking out / sending back) ----
-  const boxLabel = (b) => `${b.name} · ${b.metal === 'silver' ? 'Silver' : 'Gold'}`;
-  function fillSelect(sel, list, emptyText) {
-    const keep = sel.value;
-    sel.innerHTML = list.length ? list.map((b) => `<option value="${b.id}">${esc(boxLabel(b))}</option>`).join('') : `<option value="">${ST.ok ? emptyText : 'Loading…'}</option>`;
-    if (list.some((b) => b.id === keep)) sel.value = keep;
-    sel.disabled = !list.length;
-  }
-  function enRender() {
-    const byName = (a, b) => a.metal.localeCompare(b.metal) || a.name.localeCompare(b.name);
-    const inStore = ST.boxes.filter((b) => !openTrip(b.id)).sort(byName), out = ST.boxes.filter((b) => openTrip(b.id)).sort(byName);
-    fillSelect($('eo-box'), inStore, ST.boxes.length ? 'All boxes are out' : 'Add boxes in the Boxes tab first');
-    fillSelect($('ei-box'), out, 'No box is out right now');
-    $('eo-save').disabled = !inStore.length; $('ei-save').disabled = !out.length;
-    const t = $('ei-box').value && openTrip($('ei-box').value);
-    $('ei-info').hidden = !t;
-    if (t) $('ei-info').innerHTML = `<div class="stat"><small>Taken out weight</small><strong>${g3(t.outWeight)}</strong></div><div class="stat"><small>Taken out at</small><strong>${timeOnly(t.outAt)}</strong></div>`;
-    const opens = ST.trips.filter((x) => !x.inAt);
-    $('en-out').innerHTML = opens.length ? opens.map((x) => `<div class="ritem"><span class="t">${esc(x.boxName)} <span class="pill ${x.metal}">${x.metal === 'silver' ? 'Silver' : 'Gold'}</span></span><span class="d">${g3(x.outWeight)}</span><span class="m">Taken out ${timeOnly(x.outAt)} · <button type="button" class="lnk" data-act="cancel" data-trip="${x.id}">Cancel (entered by mistake)</button></span></div>`).join('') : '<div class="empty">All boxes are in the store room</div>';
-  }
-  $('ei-box').addEventListener('change', () => { $('ei-res').hidden = true; enRender(); });
-  $('eo-box').addEventListener('change', () => { $('eo-res').hidden = true; });
-  $('eo-save').addEventListener('click', async (e) => {
-    const boxId = $('eo-box').value, w = $('eo-wt').value;
-    if (!boxId) return; if (!(parseFloat(w) > 0)) return alert('Enter the stock weight in grams');
-    const name = $('eo-box').selectedOptions[0].text;
-    if (await stDo('takeOut', { boxId, weight: w }, e.currentTarget)) { $('eo-wt').value = ''; const r = $('eo-res'); r.hidden = false; r.className = 'res ok'; r.textContent = `${name} taken out at ${g3(w)} ✓`; }
-  });
-  $('ei-save').addEventListener('click', async (e) => {
-    const boxId = $('ei-box').value, w = $('ei-wt').value;
-    if (!boxId) return; if (w === '' || !(parseFloat(w) >= 0)) return alert('Enter the stock weight in grams');
-    const t = openTrip(boxId);
-    if (await stDo('returnIn', { tripId: t.id, weight: w }, e.currentTarget)) {
-      $('ei-wt').value = '';
-      const r = ST.trips.find((x) => x.id === t.id), res = $('ei-res');
-      res.hidden = false; res.className = 'res big ' + diffCls(r.diff);
-      res.innerHTML = `<b>${esc(r.boxName)}: ${diffText(r.diff)}</b><br>Taken out ${g3(r.outWeight)} · Sent back ${g3(r.inWeight)}`;
-    }
-  });
-  $('en-out').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-act="cancel"]');
-    if (b && confirm('Cancel this take-out?')) await stDo('cancelTrip', { tripId: b.dataset.trip }, b);
-  });
-
-  // ---- Boxes (add once) ----
-  function stRenderBoxes() {
-    const out = ST.trips.filter((t) => !t.inAt).length;
-    $('st-count').textContent = ST.ok ? `${ST.boxes.length} box${ST.boxes.length === 1 ? '' : 'es'} · ${out} out now` : '';
-    const sorted = ST.boxes.slice().sort((a, b) => a.metal.localeCompare(b.metal) || a.name.localeCompare(b.name));
-    $('st-list').innerHTML = sorted.length ? sorted.map((b) => { const o = openTrip(b.id); return `<div class="ritem"><span class="t">${esc(b.name)} <span class="pill ${b.metal}">${b.metal === 'silver' ? 'Silver' : 'Gold'}</span></span><span class="d">${o ? '<span class="pill out">Out</span>' : '<span class="pill">In store</span>'}</span>${o ? '' : `<span class="m"><button type="button" class="lnk" data-act="del" data-id="${b.id}">Delete box</button></span>`}</div>`; }).join('') : (ST.ok ? '<div class="empty">No boxes yet. Add your first box above.</div>' : '');
-  }
-  $('st-list').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-act="del"]'); if (b && confirm('Delete this box? Its past reports stay.')) await stDo('deleteBox', { id: b.dataset.id }, b);
-  });
-  $('st-add').addEventListener('click', async (e) => {
-    const name = $('st-newName').value.trim(); if (!name) return alert('Enter a box name');
-    if (await stDo('addBox', { name, metal: $('st-newMetal').value }, e.currentTarget)) $('st-newName').value = '';
-  });
-
-  // ---- Report ----
-  function rpRange(kind) {
-    const t = new Date(), to = dayKey(t); let from = to;
-    if (kind === '7') from = dayKey(new Date(t.getTime() - 6 * 864e5));
-    if (kind === 'month') from = dayKey(new Date(t.getFullYear(), t.getMonth(), 1));
-    if (kind === 'all') from = '2000-01-01';
-    $('rp-from').value = from; $('rp-to').value = to; stRenderReport();
-  }
-  function rpRows() {
-    const from = $('rp-from').value || '2000-01-01', to = $('rp-to').value || '2999-12-31', bx = $('rp-box').value, mt = $('rp-metal').value;
-    return ST.trips.filter((t) => t.inAt && dayKey(t.inAt) >= from && dayKey(t.inAt) <= to && (!bx || t.boxId === bx) && (!mt || t.metal === mt))
-      .sort((a, b) => b.inAt.localeCompare(a.inAt));
-  }
-  function totals(rows) {
-    const o = { n: rows.length, sold: 0, miss: 0, extra: 0, bad: 0 };
-    rows.forEach((t) => { o.sold += t.sold; if (t.diff < -0.0005) { o.miss += -t.diff; o.bad++; } if (t.diff > 0.0005) { o.extra += t.diff; o.bad++; } });
-    return o;
-  }
-  function stRenderReport() {
-    const keep = $('rp-box').value;
-    $('rp-box').innerHTML = '<option value="">All boxes</option>' + ST.boxes.map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
-    $('rp-box').value = keep;
-    const rows = rpRows(), t = totals(rows);
-    $('rp-kpis').innerHTML = `<div class="kpi"><small>Returns</small><strong>${t.n}</strong></div><div class="kpi"><small>Out total</small><strong>${g3(rows.reduce((s, r) => s + r.outWeight, 0))}</strong></div><div class="kpi"><small>Missing</small><strong class="${t.miss > 0.0005 ? 'd-miss' : ''}">${g3(t.miss)}</strong></div><div class="kpi"><small>Extra</small><strong class="${t.extra > 0.0005 ? 'd-extra' : ''}">${g3(t.extra)}</strong></div>`;
-    $('rp-list').innerHTML = rows.length ? rows.map((r) => `<div class="ritem"><span class="t">${esc(r.boxName)}</span><span class="d d-${diffCls(r.diff)}">${diffText(r.diff)}</span><span class="m">${when(r.outAt)} → ${when(r.inAt)} · Out ${g3(r.outWeight)}${r.sold > 0 ? ` − Sold ${g3(r.sold)}` : ''} · Returned ${g3(r.inWeight)}</span></div>`).join('') : '<div class="empty">No returns in this period</div>';
-    bills.rp = ['*MAHAVIR JEWELLERS — STOCK REPORT*', `${$('rp-from').value || 'Start'} to ${$('rp-to').value || 'Today'}`, '',
-      ...rows.map((r) => `${r.boxName}: Out ${g3(r.outWeight)}${r.sold > 0 ? `, Sold ${g3(r.sold)}` : ''}, Returned ${g3(r.inWeight)} → ${diffText(r.diff)}`),
-      '', `Returns: ${t.n}`, `*Total missing: ${g3(t.miss)}*`, `Total extra: ${g3(t.extra)}`].join('\n');
-  }
-
-  // ---- Dashboard ----
-  function stRenderDash() {
-    const today = dayKey(new Date()), month = today.slice(0, 7);
-    const done = ST.trips.filter((t) => t.inAt), open = ST.trips.filter((t) => !t.inAt);
-    const tToday = totals(done.filter((t) => dayKey(t.inAt) === today)), tMonth = totals(done.filter((t) => dayKey(t.inAt).slice(0, 7) === month));
-    const soldToday = (m) => ST.trips.reduce((s, t) => s + (t.metal === m ? t.sales.filter((x) => dayKey(x.at) === today).reduce((a, x) => a + x.weight, 0) : 0), 0);
-    $('db-kpis').innerHTML = `<div class="kpi"><small>Boxes out now</small><strong>${open.length} <em>of ${ST.boxes.length}</em></strong></div>` +
-      `<div class="kpi"><small>Returns today</small><strong>${tToday.n}</strong></div>` +
-      `<div class="kpi"><small>Missing today</small><strong class="${tToday.miss > 0.0005 ? 'd-miss' : 'd-ok'}">${g3(tToday.miss)}</strong></div>` +
-      `<div class="kpi"><small>Missing this month</small><strong class="${tMonth.miss > 0.0005 ? 'd-miss' : 'd-ok'}">${g3(tMonth.miss)}</strong><em>${tMonth.bad} mismatch${tMonth.bad === 1 ? '' : 'es'}</em></div>`;
-    $('db-out').innerHTML = open.length ? open.map((t) => `<div class="ritem"><span class="t">${esc(t.boxName)} <span class="pill ${t.metal}">${t.metal === 'silver' ? 'Silver' : 'Gold'}</span></span><span class="d">${g3(t.outWeight)}</span><span class="m">Out since ${when(t.outAt)}</span></div>`).join('') : '<div class="empty">All boxes are in the store room</div>';
-    const diffs = done.filter((t) => Math.abs(t.diff) >= 0.0005).sort((a, b) => b.inAt.localeCompare(a.inAt)).slice(0, 10);
-    $('db-diff').innerHTML = diffs.length ? diffs.map((t) => `<div class="ritem"><span class="t">${esc(t.boxName)}</span><span class="d d-${diffCls(t.diff)}">${diffText(t.diff)}</span><span class="m">Returned ${when(t.inAt)}</span></div>`).join('') : '<div class="empty">No differences so far ✓</div>';
-    const rows = ST.boxes.map((b) => { const o = totals(done.filter((t) => t.boxId === b.id && dayKey(t.inAt).slice(0, 7) === month)); return `<tr><td>${esc(b.name)}</td><td>${o.n}</td><td class="${o.miss > 0.0005 ? 'd-miss' : ''}">${g3(o.miss)}</td></tr>`; });
-    $('db-table').innerHTML = '<tr><th>Box</th><th>Returns</th><th>Missing</th></tr>' + (rows.join('') || '<tr><td colspan="3" class="empty">No boxes yet</td></tr>');
-  }
-
-  function stRender() { enRender(); stRenderBoxes(); stRenderReport(); stRenderDash(); }
-
-  function stTab(name) {
-    document.querySelectorAll('.stab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === name)));
-    ['entry', 'report', 'boxes'].forEach((n) => { $('st-' + n).hidden = n !== name; });
-  }
-  document.querySelectorAll('.stab').forEach((b) => b.addEventListener('click', () => stTab(b.dataset.st)));
-  document.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => rpRange(b.dataset.range)));
-  ['rp-from', 'rp-to', 'rp-box', 'rp-metal'].forEach((i) => $(i).addEventListener('change', stRenderReport));
-  $('rp-print').addEventListener('click', () => window.print());
-  $('rp-copy').addEventListener('click', () => {
-    const fb = $('rp-fb'), toast = (m) => { $('rp-toast').textContent = m; setTimeout(() => { $('rp-toast').textContent = ''; }, 2500); };
-    const fallback = () => { fb.value = bills.rp; fb.hidden = false; fb.focus(); fb.select(); toast('The report text below is selected. Copy it.'); };
-    try { navigator.clipboard.writeText(bills.rp).then(() => { fb.hidden = true; toast('Report copied ✓'); }, fallback); } catch (err) { fallback(); }
-  });
-  rpRange('today');
-  enRender();
-  // Refresh from other phones every 30 s (only re-draws; typed numbers stay because inputs are not rebuilt)
-  setInterval(() => { if (!$('v-stock').hidden && !ST.busy && !document.hidden) stLoad(); }, 30000);
 
   // ---------- PRINT BILL (invoice) + common DASHBOARD ----------
   const INV = { list: [], ok: false, p: 'g' };
@@ -1268,40 +969,13 @@ img { max-width: 100%; }
       const r = await fetch('/api/invoices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', invoice }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { alert(d.error === 'storage-not-connected' ? 'Bill storage is not connected yet.' : (d.error || 'Could not save the bill, try again')); return; }
-      INV.list = d.invoices || []; INV.ok = true;
       $('pb-dlg').close(); $('pb-client').value = ''; $('pb-address').value = '';
       printInvoice(d.saved);
     } catch (err) { alert('Could not save the bill. Check the internet and try again.'); }
     finally { btn.disabled = false; }
   });
 
-  async function invLoad() {
-    try {
-      const r = await fetch('/api/invoices', { cache: 'no-store' });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'load');
-      INV.list = d.invoices || []; INV.ok = true; $('dv-msg').hidden = true; invRender();
-    } catch (e) { $('dv-msg').hidden = false; $('dv-msg').textContent = 'Could not load bills. Check the internet and refresh.'; }
-  }
-  function invRender() {
-    const today = dayKey(new Date()), month = today.slice(0, 7);
-    const sum = (l) => l.reduce((s, i) => s + (i.type === 'sexchange' || (i.type === 'exchange' && /return/i.test(i.amountLabel)) ? 0 : i.amount), 0);  // money received
-    const tList = INV.list.filter((i) => dayKey(i.at) === today), mList = INV.list.filter((i) => dayKey(i.at).slice(0, 7) === month);
-    const money = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
-    $('dv-kpis').innerHTML = `<div class="kpi"><small>Bills today</small><strong>${tList.length}</strong><em>${money(sum(tList))}</em></div>` +
-      `<div class="kpi"><small>Bills this month</small><strong>${mList.length}</strong><em>${money(sum(mList))}</em></div>` +
-      `<div class="kpi"><small>Total bills</small><strong>${INV.list.length}</strong></div>` +
-      `<div class="kpi"><small>Last bill</small><strong style="font-size:1.05rem">${INV.list.length ? esc(INV.list[INV.list.length - 1].no) : '—'}</strong></div>`;
-    $('dv-types').innerHTML = '<tr><th>Type</th><th>Bills</th><th>Amount</th></tr>' + Object.keys(TYPE_NAME).map((t) => { const l = mList.filter((i) => i.type === t); return `<tr><td>${TYPE_NAME[t]}</td><td>${l.length}</td><td>${money(l.reduce((s, i) => s + i.amount, 0))}</td></tr>`; }).join('');
-    const recent = INV.list.slice().reverse().slice(0, 20);
-    $('dv-list').innerHTML = recent.length ? recent.map((i) => `<div class="inv-row"><span class="t">${esc(i.no)} · ${esc(i.client)}</span><span class="a">₹${Number(i.amount).toLocaleString('en-IN')}</span><span class="m">${TYPE_NAME[i.type]} · ${esc(i.product || '')} · ${when(i.at)}</span><button type="button" class="lnk" data-reprint="${esc(i.no)}">Print again</button></div>`).join('') : '<div class="empty">No bills printed yet</div>';
-  }
-  $('dv-list').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-reprint]'); if (!b) return;
-    const i = INV.list.find((x) => x.no === b.dataset.reprint); if (i) printInvoice(i);
-  });
-
-  // Views: #home (default) → Home; #gold #silver #exchange #sexchange → Calculator tabs; #stock → Stock
+  // Calculator tabs: #gold #silver #exchange #sexchange in the link opens that tab
   const tabs = document.querySelectorAll('.tab');
   const CALC = ['gold', 'silver', 'exchange', 'sexchange'];
   function showCalc(name) {
@@ -1309,22 +983,11 @@ img { max-width: 100%; }
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
     CALC.forEach((c) => { $(c).hidden = c !== name; });
   }
-  let lastView = '';
-  function route() {
-    const h = location.hash.slice(1);
-    const view = CALC.includes(h) ? 'calc' : h === 'stock' ? 'stock' : h === 'dash' ? 'dash' : 'home';
-    $('v-home').hidden = view !== 'home'; $('v-calc').hidden = view !== 'calc'; $('v-stock').hidden = view !== 'stock'; $('v-dash').hidden = view !== 'dash';
-    if (view === 'calc') showCalc(h);
-    if (view === 'stock') stLoad();
-    if (view === 'dash') { stLoad(); invLoad(); }
-    if (view !== lastView && lastView) window.scrollTo(0, 0);
-    lastView = view;
-  }
+  function route() { showCalc(location.hash.slice(1)); }
   tabs.forEach((t) => t.addEventListener('click', () => {
     showCalc(t.dataset.tab);
     try { history.replaceState(null, '', '#' + t.dataset.tab); } catch (e) {}
   }));
-  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.go; }));
   window.addEventListener('hashchange', route);
 
   render();

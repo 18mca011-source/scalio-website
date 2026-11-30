@@ -1,9 +1,8 @@
 // Vercel serverless function: printed bills (invoices), numbered MJ-0001, MJ-0002, …
-// GET  /api/invoices                          -> { seq, invoices }
-// POST /api/invoices { action: 'add', invoice } -> { seq, invoices, saved }
+// GET  /api/invoices                          -> { count }   (the list itself is never sent)
+// POST /api/invoices { action: 'add', invoice } -> { saved }
 //   invoice: { type: 'gold'|'silver'|'exchange'|'sexchange', client, address, product,
 //              sections: [{ title, rows: [[label, value]], total: [label, value] }], amount, amountLabel }
-// The site password (middleware.js) also guards this route.
 const { makeStore, readBody } = require('./_store');
 
 const TYPES = ['gold', 'silver', 'exchange', 'sexchange'];
@@ -36,9 +35,9 @@ module.exports = async function handler(req, res) {
       };
       doc.invoices.push(saved);
       await s.save(doc);
-      return res.status(200).json(Object.assign({}, doc, { saved }));
+      return res.status(200).json({ saved }); // only the new bill, never the list of other customers
     }
-    res.status(200).json(doc);
+    res.status(200).json({ count: doc.invoices.length }); // bill list is not public
   } catch (e) {
     res.status(500).json({ error: 'Could not save, try again' });
   }
