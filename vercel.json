@@ -1,9 +1,14 @@
 {
   "redirects": [
+    { "source": "/mj", "missing": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "https://calculator.mahavirjewels.com/", "permanent": false },
+    { "source": "/mj/", "missing": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "https://calculator.mahavirjewels.com/", "permanent": false },
     { "source": "/mj/:path*", "missing": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "https://calculator.mahavirjewels.com/", "permanent": false },
+    { "source": "/gold-calculator", "destination": "https://calculator.mahavirjewels.com/", "permanent": false },
+    { "source": "/gold-calculator/", "destination": "https://calculator.mahavirjewels.com/", "permanent": false },
     { "source": "/gold-calculator/:path*", "destination": "https://calculator.mahavirjewels.com/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "has": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "/mj/$1" }
+    { "source": "/((?!api/).*)", "has": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "/mj/$1" },
+    { "source": "/((?!api/|mj/|scalio/).*)", "missing": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "/scalio/$1" }
   ]
 }
