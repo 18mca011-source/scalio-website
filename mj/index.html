@@ -159,6 +159,8 @@ input[readonly] { cursor: default; }
 .fixed .v { font-family: var(--f-brand); font-weight: 600; letter-spacing: .08em; color: var(--gold-deep); }
 
 .selectbox { position: relative; }
+.autonote { margin-top: 6px; font-size: .8rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.autonote .lnk { font-size: .8rem; color: var(--gold-deep); }
 .pctrate { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--gold-wash); }
 .pctrate span { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .pctrate b { font-size: 1.15rem; font-weight: 600; color: var(--gold-deep); font-variant-numeric: tabular-nums; }
@@ -368,6 +370,7 @@ img { max-width: 100%; }
       <div class="field big">
         <label class="eyebrow" for="rate24">24K Gold <span class="hint">· ₹ per 10 grams</span></label>
         <div class="inputbox"><span class="pre">₹</span><input type="number" id="rate24" inputmode="decimal" min="0" step="1" value="125000"><span class="post">/ 10g</span></div>
+        <div class="autonote" id="rate24-note" hidden></div>
       </div>
       <div class="rates cols3" aria-live="polite">
         <div class="col"><span class="karat">24K <small class="hm">99% Purity</small></span><span class="v" id="g-r1">—</span><span class="s" id="g-r1s">—</span></div>
@@ -540,6 +543,7 @@ img { max-width: 100%; }
       <div class="field big">
         <label class="eyebrow" for="rateAgKg">Silver <small class="hm">999</small> <span class="hint">· ₹ per kg</span></label>
         <div class="inputbox"><span class="pre">₹</span><input type="number" id="rateAgKg" inputmode="decimal" min="0" step="1" value="180000"><span class="post">/ kg</span></div>
+        <div class="autonote" id="rateAgKg-note" hidden></div>
       </div>
       <div class="rates cols3" aria-live="polite">
         <div class="col"><span class="karat">1 kg</span><span class="v" id="s-r3">—</span></div>
@@ -650,8 +654,38 @@ img { max-width: 100%; }
       const upd = d.fetchedAt ? new Date(d.fetchedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
       $('mkt-note').textContent = 'Ahmedabad market rate' + (d.date ? ' · ' + d.date : '') + (upd ? ' · updated ' + upd : '');
       $('mkt').hidden = false;
+      MKT.gold = Math.round(d.gold24 * 10); MKT.silver = Math.round(d.silver * 1000);
+      autoFill('rate24', MKT.gold); autoFill('rateAgKg', MKT.silver);
     } catch (e) { /* not available here: keep hidden */ }
   }
+
+  // Today's rate boxes fill themselves from the Ahmedabad rate (without GST — the bill adds GST).
+  // Typing your own rate keeps it for the rest of the day; "Use market rate" switches back.
+  const MKT = { gold: 0, silver: 0 };
+  const todayKey = new Date().toDateString();
+  const manualKey = (id) => 'mj-manual-' + id;
+  const isManual = (id) => { try { return localStorage.getItem(manualKey(id)) === todayKey; } catch (e) { return false; } };
+  function rateNote(id) {
+    const n = $(id + '-note'), v = id === 'rate24' ? MKT.gold : MKT.silver;
+    if (!v) { n.hidden = true; return; }
+    n.hidden = false;
+    n.innerHTML = isManual(id)
+      ? `Your own rate · market: ${inr(v)} <button type="button" class="lnk" data-usemkt="${id}">Use market rate</button>`
+      : 'Ahmedabad market rate (without GST) · you can change it';
+  }
+  function autoFill(id, v) {
+    if (!v) return;
+    if (!isManual(id) && Number($(id).value) !== v) { $(id).value = v; $(id).dispatchEvent(new Event('input')); }
+    rateNote(id);
+  }
+  ['rate24', 'rateAgKg'].forEach((id) => {
+    $(id).addEventListener('input', (e) => { if (!e.isTrusted) return; try { localStorage.setItem(manualKey(id), todayKey); } catch (err) {} rateNote(id); });
+    $(id + '-note').addEventListener('click', (e) => {
+      if (!e.target.closest('[data-usemkt]')) return;
+      try { localStorage.removeItem(manualKey(id)); } catch (err) {}
+      autoFill(id, id === 'rate24' ? MKT.gold : MKT.silver);
+    });
+  });
   loadMarket();
   const MARKET_EVERY = 3 * 60 * 60 * 1000; // 3 hours
   let marketAt = Date.now();
