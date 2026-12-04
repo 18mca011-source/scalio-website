@@ -344,8 +344,9 @@ img { max-width: 100%; }
     <div class="date" id="today"></div>
     <div class="mkt" id="mkt" hidden aria-live="polite">
       <b id="mkt-g" hidden></b><b id="mkt-s" hidden></b>
-      <span class="lab">With GST 3%</span>
+      <span class="lab">Ahmedabad · With GST 3%</span>
       <span class="chip gst">Gold 24K <b id="mkt-g3">—</b> / 10 g</span>
+      <span class="chip gst">Gold 22K <b id="mkt-g22">—</b> / 10 g</span>
       <span class="chip gst">Silver <b id="mkt-s3">—</b> / kg</span>
       <span class="note" id="mkt-note"></span>
     </div>
@@ -635,27 +636,28 @@ img { max-width: 100%; }
   const todayStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('today').textContent = todayStr;
 
-  // India market rate (IBJA, via the site's /api/rates) — shown under the date for reference, refreshed every 5 minutes
+  // Ahmedabad market rate (via the site's /api/ahmedabad, ₹ per gram without GST) — shown with 3% GST, fetched again every 3 hours
   async function loadMarket() {
     try {
-      const r = await fetch('/api/rates', { cache: 'no-store' });
+      const r = await fetch('/api/ahmedabad', { cache: 'no-store' });
       if (!r.ok) return;
       const d = await r.json();
-      const g = d.gold && d.gold.per10g, sv = d.silver && d.silver.perKg;
-      if (!(g > 0 && sv > 0)) return;
-      $('mkt-g').textContent = inr(Math.round(g));
-      $('mkt-s').textContent = inr(Math.round(sv));
-      $('mkt-g3').textContent = inr(Math.round(g * 1.03));
-      $('mkt-s3').textContent = inr(Math.round(sv * 1.03));
-      const [dd, mm, yy] = String(d.gold.date).split('/');
-      const when = new Date(+yy, +mm - 1, +dd).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-      $('mkt-note').textContent = 'India market rate (IBJA) · ' + when + ' ' + (d.gold.session || '');
+      if (!(d.gold24 > 0 && d.gold22 > 0 && d.silver > 0)) return;
+      const gst = (perGram, grams) => inr(Math.round(perGram * grams * 1.03));
+      $('mkt-g3').textContent = gst(d.gold24, 10);
+      $('mkt-g22').textContent = gst(d.gold22, 10);
+      $('mkt-s3').textContent = gst(d.silver, 1000);
+      const upd = d.fetchedAt ? new Date(d.fetchedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
+      $('mkt-note').textContent = 'Ahmedabad market rate' + (d.date ? ' · ' + d.date : '') + (upd ? ' · updated ' + upd : '');
       $('mkt').hidden = false;
     } catch (e) { /* not available here: keep hidden */ }
   }
   loadMarket();
-  setInterval(loadMarket, 5 * 60 * 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadMarket(); });
+  const MARKET_EVERY = 3 * 60 * 60 * 1000; // 3 hours
+  let marketAt = Date.now();
+  setInterval(() => { marketAt = Date.now(); loadMarket(); }, MARKET_EVERY);
+  // phone screens sleep: when the page is opened again after 3 hours, fetch straight away
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - marketAt >= MARKET_EVERY) { marketAt = Date.now(); loadMarket(); } });
 
   // Silver products and their fixed labour per piece. Add a new line here to add a product.
   const PRODUCTS = {
