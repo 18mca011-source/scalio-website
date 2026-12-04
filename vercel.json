@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/mj/:path*", "missing": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "https://calculator.mahavirjewels.com/", "permanent": false },
+    { "source": "/gold-calculator/:path*", "destination": "https://calculator.mahavirjewels.com/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/).*)", "has": [{ "type": "host", "value": "calculator.mahavirjewels.com" }], "destination": "/mj/$1" }
+  ]
+}
