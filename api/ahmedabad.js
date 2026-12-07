@@ -1,32 +1,30 @@
-// Vercel serverless function: today's Ahmedabad gold & silver rates (per gram, without GST),
-// read from goodreturns.in's Ahmedabad pages. Indicative retail rates, updated by them during the day.
-// GET /api/ahmedabad -> { source, date, gold24, gold22, silver }   (₹ per gram)
+// Vercel serverless function: today's Ahmedabad gold & silver rates (without GST) from
+// All India Bullion's Ahmedabad page (allindiabullion.com/gold-rate/gujarat/ahmedabad).
+// The page carries its rates as structured data (schema.org Dataset), which is what is read here.
+// GET /api/ahmedabad -> { source, date, updatedAt, gold24, gold22, silver }   (₹ per gram)
 
-const PAGES = {
-  gold: 'https://www.goodreturns.in/gold-rates/ahmedabad.html',
-  silver: 'https://www.goodreturns.in/silver-rates/ahmedabad.html',
-};
-
-async function text(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (rate widget)', Accept: 'text/html' } });
-  if (!r.ok) throw new Error(url + ' ' + r.status);
-  return (await r.text())
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
-    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#8377;|&#x20b9;/gi, '₹').replace(/\s+/g, ' ');
-}
-const num = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+const PAGE = 'https://allindiabullion.com/gold-rate/gujarat/ahmedabad';
 
 module.exports = async function handler(req, res) {
   try {
-    const [g, s] = await Promise.all([text(PAGES.gold), text(PAGES.silver)]);
-    const g24 = g.match(/₹\s*([\d,]+(?:\.\d+)?)\s*per gram for 24 karat/i);
-    const g22 = g.match(/₹\s*([\d,]+(?:\.\d+)?)\s*per gram for 22 karat/i);
-    const sg = s.match(/silver in Ahmedabad today is\s*₹\s*([\d,]+(?:\.\d+)?)\s*per gram/i);
-    const date = (g.match(/Price on (\d{1,2} [A-Za-z]+ \d{4})/) || [])[1] || '';
-    const out = { source: 'goodreturns.in (Ahmedabad)', date, gold24: g24 && num(g24[1]), gold22: g22 && num(g22[1]), silver: sg && num(sg[1]), fetchedAt: new Date().toISOString() };
-    if (!(out.gold24 > 0 && out.gold22 > 0 && out.silver > 0)) throw new Error('parse');
+    const r = await fetch(PAGE, { headers: { 'User-Agent': 'Mozilla/5.0 (rate widget)', Accept: 'text/html' } });
+    if (!r.ok) throw new Error('AIB ' + r.status);
+    const html = await r.text();
+    let ds = null;
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { const d = JSON.parse(m[1]); if (d['@type'] === 'Dataset' && Array.isArray(d.variableMeasured)) { ds = d; break; } } catch (e) {}
+    }
+    if (!ds) throw new Error('no dataset');
+    const find = (re) => { const v = ds.variableMeasured.find((x) => re.test(x.name)); return v ? Number(v.value) : 0; };
+    const g24 = find(/^24K gold rate/i), g22 = find(/^22K gold rate/i), ag = find(/^Silver 999/i); // ₹/10 g, ₹/10 g, ₹/kg
+    if (!(g24 > 0 && g22 > 0 && ag > 0)) throw new Error('parse');
+    const at = ds.dateModified ? new Date(ds.dateModified) : null;
+    const date = at ? at.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
     res.setHeader('Cache-Control', 's-maxage=10800, stale-while-revalidate=3600'); // fetched from the source at most every 3 hours
-    res.status(200).json(out);
+    res.status(200).json({
+      source: 'All India Bullion (Ahmedabad)', date, updatedAt: ds.dateModified || '',
+      gold24: g24 / 10, gold22: g22 / 10, silver: ag / 1000, fetchedAt: new Date().toISOString(),
+    });
   } catch (e) {
     res.status(502).json({ error: 'rates unavailable' });
   }
