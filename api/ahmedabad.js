@@ -7,7 +7,7 @@ const PAGE = 'https://allindiabullion.com/gold-rate/gujarat/ahmedabad';
 
 module.exports = async function handler(req, res) {
   try {
-    const r = await fetch(PAGE, { headers: { 'User-Agent': 'Mozilla/5.0 (rate widget)', Accept: 'text/html' } });
+    const r = await fetch(PAGE, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36', Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-IN,en;q=0.9' } });
     if (!r.ok) throw new Error('AIB ' + r.status);
     const html = await r.text();
     let ds = null;
@@ -26,6 +26,6 @@ module.exports = async function handler(req, res) {
       gold24: g24 / 10, gold22: g22 / 10, silver: ag / 1000, fetchedAt: new Date().toISOString(),
     });
   } catch (e) {
-    res.status(502).json({ error: 'rates unavailable' });
+    res.status(502).json({ error: 'rates unavailable', detail: String(e && e.message || e).slice(0, 80) });
   }
 };
