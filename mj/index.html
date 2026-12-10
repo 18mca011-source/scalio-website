@@ -635,7 +635,7 @@ img { max-width: 100%; }
   const todayStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('today').textContent = todayStr;
 
-  // Ahmedabad bullion rate from All India Bullion (via the site's /api/ahmedabad, ₹ per gram without GST) — shown with 3% GST, fetched again every 3 hours
+  // Ahmedabad market rate from goodreturns.in (via the site's /api/ahmedabad, ₹ per gram without GST) — shown with 3% GST, fetched again every 3 hours
   async function loadMarket() {
     try {
       const r = await fetch('/api/ahmedabad', { cache: 'no-store' });
@@ -647,7 +647,7 @@ img { max-width: 100%; }
       $('mkt-g22').textContent = gst(d.gold22, 10);
       $('mkt-s3').textContent = gst(d.silver, 1000);
       const upd = d.fetchedAt ? new Date(d.fetchedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
-      $('mkt-note').textContent = 'Ahmedabad bullion rate (All India Bullion)' + (d.date ? ' · ' + d.date : '');
+      $('mkt-note').textContent = 'Ahmedabad market rate' + (d.date ? ' · ' + d.date : '');
       $('mkt').hidden = false;
       MKT.gold = Math.round(d.gold24 * 10 * 1.03); MKT.silver = Math.round(d.silver * 1000 * 1.03); // same numbers as shown at the top
       autoFill('rate24', MKT.gold); autoFill('rateAgKg', MKT.silver);
