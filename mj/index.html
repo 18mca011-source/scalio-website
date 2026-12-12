@@ -346,7 +346,7 @@ img { max-width: 100%; }
     <div class="date" id="today"></div>
     <div class="mkt" id="mkt" hidden aria-live="polite">
       <b id="mkt-g" hidden></b><b id="mkt-s" hidden></b>
-      <span class="lab">Ahmedabad · With GST 3%</span>
+      <span class="lab">IBJA · With GST 3%</span>
       <span class="chip gst">Gold 24K <b id="mkt-g3">—</b> / 10 g</span>
       <b id="mkt-g22" hidden></b>
       <span class="chip gst">Silver <b id="mkt-s3">—</b> / kg</span>
@@ -369,7 +369,7 @@ img { max-width: 100%; }
       <h2>Today's Gold Rate</h2>
       <div class="field big">
         <label class="eyebrow" for="rate24">24K Gold <span class="hint">· ₹ per 10 grams</span></label>
-        <div class="inputbox"><span class="pre">₹</span><input type="number" id="rate24" inputmode="decimal" min="0" step="1" value="125000"><span class="post">/ 10g</span></div>
+        <div class="inputbox"><span class="pre">₹</span><input type="number" id="rate24" inputmode="decimal" min="0" step="1" value="0"><span class="post">/ 10g</span></div>
       </div>
       <div hidden><span id="g-r1"></span><span id="g-r1s"></span><span id="g-r2"></span><span id="g-r2s"></span></div>
     </section>
@@ -420,7 +420,7 @@ img { max-width: 100%; }
       <h2>Today's Gold Rate</h2>
       <div class="field big">
         <label class="eyebrow" for="x-rate">24K Gold <span class="hint">· ₹ per 10 grams</span></label>
-        <div class="inputbox"><span class="pre">₹</span><input type="number" id="x-rate" inputmode="decimal" min="0" step="1" value="125000"><span class="post">/ 10g</span></div>
+        <div class="inputbox"><span class="pre">₹</span><input type="number" id="x-rate" inputmode="decimal" min="0" step="1" value="0"><span class="post">/ 10g</span></div>
       </div>
       <div class="rates cols3" aria-live="polite">
         <div class="col"><span class="karat">24K <small class="hm">99% Purity</small></span><span class="v" id="x-r1">—</span><span class="s" id="x-r1s">—</span></div>
@@ -512,7 +512,7 @@ img { max-width: 100%; }
       </div>
       <div class="field">
         <label class="eyebrow" for="y-rate">Market Rate <small class="hm">999</small> <span class="hint">· ₹ per kg</span></label>
-        <div class="inputbox"><span class="pre">₹</span><input type="number" id="y-rate" inputmode="decimal" min="0" step="1" value="180000"><span class="post">/ kg</span></div>
+        <div class="inputbox"><span class="pre">₹</span><input type="number" id="y-rate" inputmode="decimal" min="0" step="1" value="0"><span class="post">/ kg</span></div>
       </div>
       <div class="bill steps" aria-live="polite">
         <div class="ln"><span id="y-bTouchLbl">Weight × Touch</span><span id="y-bFine">—</span></div>
@@ -538,7 +538,7 @@ img { max-width: 100%; }
       <h2>Today's Silver Rate</h2>
       <div class="field big">
         <label class="eyebrow" for="rateAgKg">Silver <small class="hm">999</small> <span class="hint">· ₹ per kg</span></label>
-        <div class="inputbox"><span class="pre">₹</span><input type="number" id="rateAgKg" inputmode="decimal" min="0" step="1" value="180000"><span class="post">/ kg</span></div>
+        <div class="inputbox"><span class="pre">₹</span><input type="number" id="rateAgKg" inputmode="decimal" min="0" step="1" value="0"><span class="post">/ kg</span></div>
       </div>
       <div class="rates cols3" aria-live="polite">
         <div class="col"><span class="karat">1 kg</span><span class="v" id="s-r3">—</span></div>
@@ -635,24 +635,23 @@ img { max-width: 100%; }
   const todayStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('today').textContent = todayStr;
 
-  // Ahmedabad market rate from goodreturns.in (via the site's /api/ahmedabad, ₹ per gram without GST) — shown with 3% GST, fetched again every 3 hours
+  // Official IBJA rate (via the site's /api/rates, without GST) — shown with 3% GST for reference only — shown with 3% GST, fetched again every 3 hours
   async function loadMarket() {
     try {
-      const r = await fetch('/api/ahmedabad', { cache: 'no-store' });
+      const r = await fetch('/api/rates', { cache: 'no-store' });
       if (!r.ok) return;
       const d = await r.json();
-      if (!(d.gold24 > 0 && d.gold22 > 0 && d.silver > 0)) return;
-      const gst = (perGram, grams) => inr(Math.round(perGram * grams * 1.03));
-      $('mkt-g3').textContent = gst(d.gold24, 10);
-      $('mkt-g22').textContent = gst(d.gold22, 10);
-      $('mkt-s3').textContent = gst(d.silver, 1000);
-      const upd = d.fetchedAt ? new Date(d.fetchedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
-      $('mkt-note').textContent = 'Ahmedabad market rate' + (d.date ? ' · ' + d.date : '');
+      const g = d.gold && d.gold.per10g, sv = d.silver && d.silver.perKg; // IBJA, without GST
+      if (!(g > 0 && sv > 0)) return;
+      $('mkt-g3').textContent = inr(Math.round(g * 1.03));
+      $('mkt-s3').textContent = inr(Math.round(sv * 1.03));
+      const [dd, mm, yy] = String(d.gold.date).split('/');
+      const when = new Date(+yy, +mm - 1, +dd).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      $('mkt-note').textContent = 'India market rate (IBJA) · ' + when + ' ' + (d.gold.session || '');
       $('mkt').hidden = false;
-      MKT.gold = Math.round(d.gold24 * 10 * 1.03); MKT.silver = Math.round(d.silver * 1000 * 1.03); // same numbers as shown at the top
-      autoFill('rate24', MKT.gold); autoFill('rateAgKg', MKT.silver);
     } catch (e) { /* not available here: keep hidden */ }
   }
+
 
   // Today's rate boxes fill themselves with the Ahmedabad rate shown at the top.
   // A rate typed by hand stays until the page is opened again.
@@ -683,10 +682,8 @@ img { max-width: 100%; }
   try {
     const s = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (s) {
-      if (s.rate24 != null) $('rate24').value = s.rate24;
       if (s.gMk != null) $('g-mk').value = s.gMk;
       else if (s.mk != null && s.mkMode === 'pct') $('g-mk').value = s.mk;
-      if (s.rateAgKg != null) $('rateAgKg').value = s.rateAgKg;
       if (s.prod && PRODUCTS[s.prod]) prod = s.prod;
       if (s.xTouch != null) $('x-touch').value = s.xTouch;
       if (s.xLess != null) $('x-less').value = s.xLess;
