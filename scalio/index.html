@@ -294,6 +294,41 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
   .cta .box{border-radius:30px}
   .cta .btn{flex:1 1 100%}
 }
+
+/* flagship case: phone */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.iph{width:min(300px,100%);aspect-ratio:300/580;border-radius:50px;padding:10px;justify-self:center;background:linear-gradient(145deg,#4a4a50,#121214 35%,#2c2c30 70%,#55555c);box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 2px #000,0 50px 90px -40px rgba(10,132,255,.6),0 30px 60px -30px #000}
+.scr{position:relative;height:100%;border-radius:41px;background:#000;overflow:hidden;padding:12px 12px 0;text-align:left}
+.scr::before{content:"";position:absolute;top:10px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#000;box-shadow:0 0 0 1px #1c1c1e}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:2px 14px 0;height:26px}
+.sbar span{display:flex;gap:2px;align-items:flex-end}.sbar i{width:3px;background:#fff;border-radius:1px}.sbar i:nth-child(1){height:5px}.sbar i:nth-child(2){height:7px}.sbar i:nth-child(3){height:9px}
+.sbar em{width:20px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,.6);margin-left:5px;background:linear-gradient(90deg,#fff 70%,transparent 70%) content-box;padding:1px}
+.scr h5{font-size:27px;font-weight:750;letter-spacing:-.03em;margin:16px 6px 10px}
+.ilist{background:#1c1c1e;border-radius:14px;overflow:hidden}
+.ilist>div{position:relative;display:flex;align-items:center;gap:10px;padding:9px 10px}
+.ilist>div+div::before{content:"";position:absolute;left:50px;right:0;top:0;height:1px;background:rgba(84,84,88,.55)}
+.ilist .sq{width:30px;height:30px;border-radius:8px;flex:none}.ilist .sq svg{width:17px;height:17px}
+.ilist div div{min-width:0;flex:1}.ilist b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ilist small{display:block;font-size:11.5px;color:var(--dim)}
+.tg{flex:none;position:relative;width:42px;height:26px;border-radius:99px;background:rgba(120,120,128,.36);transition:background .3s var(--d,0s)}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.4,.5,1) var(--d,0s)}
+.iph.in .tg{background:#30d158}.iph.in .tg::after{transform:translateX(16px)}
+.ifoot{font-size:11.5px;color:var(--dim);margin:10px 6px 0}
+.ibn{position:absolute;left:10px;right:10px;bottom:16px;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:20px;background:rgba(58,58,62,.72);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(20px) scale(.95)}
+.iph.in .ibn{animation:pop2 .7s 2s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes pop2{to{opacity:1;transform:none}}
+.ibn .sq{width:32px;height:32px;border-radius:9px;flex:none}.ibn .sq svg{width:18px;height:18px}.ibn div{flex:1;min-width:0}
+.ibn b{display:flex;justify-content:space-between;font-size:13px;font-weight:650}.ibn b small{font-weight:500;color:var(--dim);font-size:11.5px}.ibn p{font-size:12px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpis div{border-radius:22px;padding:18px 20px;background:rgba(255,255,255,.05)}
+.kpis b{display:block;font-size:clamp(30px,4vw,44px);font-weight:750;letter-spacing:-.045em;line-height:1.05;background:linear-gradient(100deg,#fff 30%,#64d2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpis span{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--mut)}
+.story.s2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@keyframes flt{50%{transform:translateY(-6px)}}
+.nt{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both,flt 6s 1.6s ease-in-out infinite}
+.nt:nth-child(2){animation-delay:.5s,2.4s}.nt:nth-child(3){animation-delay:1s,3.2s}
+@media(max-width:1000px){.cgrid{grid-template-columns:minmax(0,1fr)}.iph{margin-top:8px;width:min(290px,100%)}}
+@media(max-width:600px){.kpis{gap:8px}.kpis div{padding:14px 12px;border-radius:18px}.kpis b{font-size:26px}.kpis span{font-size:12.5px;line-height:1.25}.story.s2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.iph .tg{background:#30d158}.iph .tg::after{transform:translateX(16px)}.ibn{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -302,7 +337,7 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="Home"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 26 25H2Z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8.5 18h11" stroke="#64d2ff" stroke-width="1.8"/><circle cx="14" cy="10.5" r="2" fill="#64d2ff"/></svg></a>
   <div class="links"><a href="#systems">Systems</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-  <a class="btn p sm" href="#contact">Free AI Audit</a>
+  <a class="btn p sm" href="https://calendly.com/services-masumgandhi/30min" target="_blank" rel="noopener">Free AI Audit</a>
 </nav>
 
 <header class="hero" id="top">
@@ -310,7 +345,7 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
   <span class="pill glass"><i data-i="bolt"></i>AI systems &amp; websites, custom-built</span>
   <h1>We build the systems that solve them.</h1>
   <p class="lead">Your business has problems. We turn them into one smart system.</p>
-  <div class="row"><a class="btn p" href="#contact">Get a Free AI Audit</a><a class="btn s" href="#work">See real systems</a></div>
+  <div class="row"><a class="btn p" href="https://calendly.com/services-masumgandhi/30min" target="_blank" rel="noopener">Get a Free AI Audit</a><a class="btn s" href="#work">See real systems</a></div>
   <div class="ticks"><span data-k="check">Free 30-min audit</span><span data-k="check">No subscription</span><span data-k="check">You own it</span></div>
   <div class="stage">
     <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Content system</span></div><img src="assets/pod-reels.jpg" alt="Podcast reels tracker we built, client data blurred" width="1600" height="1000"></div>
@@ -361,13 +396,28 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
   <div class="head rv"><span class="eye">Our work</span><h2>Real businesses. Real&nbsp;systems.</h2><p>Live client systems. All data blurred.</p></div>
 
   <article class="cc glass rv" id="case-ecommerce">
-    <header class="ch"><div><span class="kind">E-commerce operations</span><h3>One system for a growing online brand</h3></div>
-      <div class="meta"><span data-m="cart">E-commerce</span><span data-m="link">Shopify + email</span><span data-m="lock">Private portal</span></div></header>
-    <div class="gal" data-shots='[["Orders","ecom-orders.jpg",556],["Requirements","ecom-requirements.jpg",689]]'></div>
-    <div class="story">
-      <div class="sc"><small><i style="background:var(--rd)">!</i>Before</small><p>Orders, tracking and issues spread across many apps.</p></div>
-      <div class="sc"><small><i style="background:var(--ac)">✓</i>We built</small><div class="chips" data-chips="cart:Shopify orders|truck:Auto tracking|alert:Abandoned carts|box:Product requests|note:Issue log|lock:Team portal"></div></div>
-      <div class="sc good"><small><i style="background:var(--gr)">→</i>After</small><p>One workspace. Every order visible.</p></div>
+    <header class="ch"><div><span class="kind">E-commerce operations</span><h3>One system runs a growing online brand</h3></div>
+      <div class="meta"><span data-m="cart">E-commerce</span><span data-m="link">Shopify + Gmail</span><span data-m="lock">Private portal</span></div></header>
+    <div class="cgrid">
+      <div class="gal" data-shots='[["Carts","ecom-carts.jpg",1000],["Orders","ecom-orders.jpg",556],["Requests","ecom-requirements.jpg",689]]'></div>
+      <div class="iph rv" role="img" aria-label="Phone screen: the automations this system runs on its own">
+        <div class="scr" aria-hidden="true">
+          <div class="sbar"><b>9:41</b><span><i></i><i></i><i></i><em></em></span></div>
+          <h5>Automations</h5>
+          <div class="ilist" id="autos"></div>
+          <p class="ifoot">Runs on its own. Nobody types it in.</p>
+          <div class="ibn"><span class="sq c-gr" data-i="truck"></span><div><b>Tracking added <small>now</small></b><p>Customer notified by email</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="kpis rv">
+      <div><b>9 AM</b><span>Tracking synced daily</span></div>
+      <div><b>0</b><span>Manual tracking entry</span></div>
+      <div><b>1</b><span>Workspace, whole team</span></div>
+    </div>
+    <div class="story s2">
+      <div class="sc"><small><i style="background:var(--rd)">!</i>Before</small><p>Orders, tracking, carts and complaints in different apps.</p></div>
+      <div class="sc good"><small><i style="background:var(--gr)">→</i>After</small><p>One portal. Updates itself every day.</p></div>
     </div>
   </article>
 
@@ -389,7 +439,7 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
 </div></section>
 
 <section class="band" id="pricing"><div class="wrap">
-  <div class="head rv"><span class="eye">Pricing</span><h2>Custom-built. Custom-quoted.</h2><p>Not a subscription. Not a template. One fixed quote for your exact system.</p></div>
+  <div class="head rv"><span class="eye">Pricing</span><h2>Custom-built. Custom-quoted.</h2><p>No subscription. One fixed quote.</p></div>
   <div class="price">
     <div class="pc glass rv" aria-label="Sample proposal. Your price is shared after the free audit.">
       <div class="ph"><span class="sq c-bl" data-i="doc"></span><div><b>Your proposal</b><small>Ready after your free audit</small></div></div>
@@ -399,7 +449,7 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
         <div><span>Timeline</span><span class="bl" aria-hidden="true">4 weeks</span></div>
         <div class="tot"><span>Investment</span><span class="bl" aria-hidden="true">₹00,000</span><span class="lk" data-k="lock">After audit</span></div>
       </div>
-      <a class="btn p" href="#contact">Get my custom quote</a>
+      <a class="btn p" href="https://calendly.com/services-masumgandhi/30min" target="_blank" rel="noopener">Get my custom quote</a>
     </div>
     <div class="grp rv">
       <div class="list glass" id="inc"><h4>Included</h4></div>
@@ -417,14 +467,14 @@ dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;borde
 <section class="band cta" id="contact"><div class="wrap"><div class="box glass rv">
   <div class="head"><span class="eye">Free AI audit</span><h2>What's slowing your business down?</h2><p>30 minutes. We find what to automate first.</p></div>
   <div class="aud" id="aud"></div>
-  <div class="row"><a class="btn w" href="#contact">Book My Free AI Audit</a><a class="btn s" href="#work">See real systems</a></div>
+  <div class="row"><a class="btn w" href="https://calendly.com/services-masumgandhi/30min" target="_blank" rel="noopener">Book My Free AI Audit</a><a class="btn s" href="#work">See real systems</a></div>
   <small>No cost. No obligation.</small>
 </div></div></section>
 
 <footer><div class="wrap"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 26 25H2Z" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M8.5 18h11" stroke="#64d2ff" stroke-width="1.7"/><circle cx="14" cy="10.5" r="2" fill="#64d2ff"/></svg><span>Intelligent systems. Built around you.</span>
-  <nav><a href="#systems">Systems</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Free AI Audit</a></nav><span>© 2026. All rights reserved.</span></div></footer>
+  <nav><a href="#systems">Systems</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://calendly.com/services-masumgandhi/30min" target="_blank" rel="noopener">Free AI Audit</a></nav><span>© 2026. All rights reserved.</span></div></footer>
 
-<div class="mbar" id="mbar"><a class="btn p" href="#contact">Get a Free AI Audit</a></div>
+<div class="mbar" id="mbar"><a class="btn p" href="https://calendly.com/services-masumgandhi/30min" target="_blank" rel="noopener">Get a Free AI Audit</a></div>
 <dialog id="zoom"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 
 <script>
@@ -459,6 +509,7 @@ $$("[data-chips]").forEach(e=>e.innerHTML=pairs(e.dataset.chips).map(([k,t])=>`<
 
 $("#inds").insertAdjacentHTML("beforeend",pairs("cart:E-commerce|home:Real estate|mic:Media|gem:Retail & jewellery|brief:Services|mega:Agencies|heart:Healthcare|factory:Manufacturing").map(([k,t])=>`<span class="glass">${svg(k)}${esc(t)}</span>`).join(""));
 $("#steps").innerHTML=[["c-gr","search","Free audit","We learn how you work.","No cost"],["c-bl","doc","Proposal","Fixed scope, timeline and quote."],["c-pu","code","Build","We design, build and connect."],["c-or","rocket","Launch","Your team goes live. We stay on."]].map(([c,k,b,p,e])=>`<div class="step glass rv"><span class="sq ${c}">${svg(k)}</span><b>${b}</b><p>${p}</p>${e?`<em>${e}</em>`:""}</div>`).join("");
+$("#autos").innerHTML=[["c-te","truck","Tracking → Shopify","Every day, 9 AM"],["c-bl","mail","Shipping email","Sent to each customer"],["c-rd","alert","Complaints → Issues","From one Gmail label"],["c-or","cart","Abandoned carts","Call list with notes"],["c-pu","box","Client requests","One shared list"]].map(([c,k,b,t],i)=>`<div><span class="sq ${c}">${svg(k)}</span><div><b>${b}</b><small>${t}</small></div><i class="tg" style="--d:${.5+i*.22}s"></i></div>`).join("");
 const row=([c,k,t],ok)=>`<div><span class="sq ${c}">${svg(k)}</span><span>${t}</span><span>${ok?'<i class="ok" aria-label="Included">✓</i>':'<i class="no" aria-label="Not included">✕</i>'}</span></div>`;
 $("#inc").insertAdjacentHTML("beforeend",[["c-gr","search","Free audit & plan"],["c-bl","compass","Custom design & build"],["c-pk","link","Setup & integrations"],["c-or","user","Team training"],["c-in","buoy","Launch support"],["c-gy","key","Full ownership"]].map(r=>row(r,1)).join(""));
 $("#exc").insertAdjacentHTML("beforeend",[["c-rd","repeat","Monthly subscription"],["c-rd","grid","Ready-made templates"],["c-rd","lock","Lock-in contracts"],["c-rd","alert","Hidden charges"]].map(r=>row(r,0)).join(""));
