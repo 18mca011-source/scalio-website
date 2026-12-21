@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalio · QR ordering demo for cafes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe9,#120c08);--ink:light-dark(#1f140e,#f6eee7);--mut:light-dark(#77675c,#b8a89c);--card:light-dark(#ffffff,#1e1510);--line:light-dark(#eadfd5,#30241c);--esp:#22140c;--acc:#ff6b1a;--acc2:#ffb020;--ok:#16a34a;--kds:#0e1116;--kds2:#171b22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;color:inherit;background:none}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{background:var(--esp);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,#ff6b1a55,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:28px;padding-bottom:28px;position:relative}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;padding-top:44px;padding-bottom:44px}}
+.brand{font:700 15px Outfit,sans-serif;color:#ffd0b0}
+.hero h1{font-size:clamp(36px,7vw,58px);font-weight:800;margin:10px 0 12px}
+.hero h1 span{color:var(--acc2)}
+.hero p{color:#ead9cc;max-width:56ch;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:7px 12px;font-size:14px;color:#fff}
+.hero svg{width:100%;max-width:420px;justify-self:center}
+.sample{font-size:13px;color:#cdb8a8;margin-top:14px}
+
+/* steps nav */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.tabs button{flex:none;background:var(--card);border:1px solid var(--line);padding:0 14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px}
+.tabs button[aria-selected=true]{background:var(--esp);color:#fff;border-color:var(--esp)}
+.tabs button[aria-selected=true] i{background:var(--acc);color:#fff}
+.badge{background:var(--acc);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
+@media(min-width:1100px){.tabs{display:none}}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 40px}
+@media(min-width:1100px){.stage{grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(0,340px);align-items:start}.pane{display:block!important}}
+.pane{display:none}.pane.on{display:block}
+.label{font:600 14px Inter,sans-serif;color:var(--mut);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.label b{color:var(--ink)}
+
+/* phone */
+.phone{background:#0b0b0c;border-radius:40px;padding:10px;box-shadow:0 30px 60px -30px #00000088;max-width:400px;margin:0 auto}
+.screen{background:var(--card);border-radius:31px;overflow:hidden;position:relative;height:720px;display:flex;flex-direction:column}
+.notch{height:26px;display:flex;justify-content:center;align-items:center}
+.notch::after{content:"";width:90px;height:20px;background:#0b0b0c;border-radius:12px}
+.scroll{overflow-y:auto;flex:1}
+.cafe{background:linear-gradient(135deg,#3a1f12,#6b3a1f);color:#fff;padding:16px 18px 18px}
+.cafe h2{font-size:26px}
+.cafe .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:#f3dccb}
+.cafe select{font:600 15px Inter,sans-serif;background:#ffffff22;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:6px 10px;min-height:36px}
+.cafe select option{color:#000}
+.track{margin:12px 14px 0;background:light-dark(#fff4ec,#2a1a10);border:1px solid light-dark(#ffd8bf,#4a2c18);border-radius:16px;padding:12px}
+.track h4{font-size:16px;display:flex;justify-content:space-between}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
+.bar div{height:6px;border-radius:3px;background:var(--line)}
+.bar div.on{background:var(--acc)}
+.bar+small{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px}
+.cats button{flex:none;border:1px solid var(--line);padding:0 14px;min-height:38px;font-weight:600;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--esp);color:#fff;border-color:var(--esp)}
+.items{padding:4px 14px 110px}
+.item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pic{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;position:relative}
+.pic svg{width:44px;height:44px}
+.best{position:absolute;top:-6px;left:-4px;background:var(--acc2);color:#3a1f00;font:700 11px Inter,sans-serif;border-radius:8px;padding:2px 6px}
+.item h3{font-size:17px;font-weight:600}
+.item p{margin:2px 0 6px;color:var(--mut);font-size:13px;line-height:1.35}
+.item .foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.veg{display:inline-block;width:12px;height:12px;border:2px solid var(--ok);border-radius:3px;position:relative;margin-right:6px;vertical-align:0}
+.veg::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--ok)}
+.add{background:var(--acc);color:#fff;font-weight:700;padding:0 18px;min-height:38px;border-radius:12px}
+.qty{display:flex;align-items:center;background:var(--acc);color:#fff;border-radius:12px;overflow:hidden}
+.qty button{width:38px;min-height:38px;font-weight:800;font-size:18px;border-radius:0}
+.qty b{min-width:18px;text-align:center}
+.cart{position:absolute;left:10px;right:10px;bottom:10px;background:var(--esp);color:#fff;border-radius:18px;padding:12px 12px 12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 10px 30px -10px #000}
+.cart small{display:block;color:#e6cdbb;font-size:13px}
+.cart button{background:var(--acc);font-weight:700;padding:0 18px}
+
+/* kitchen */
+.kds{background:var(--kds);color:#e9edf3;border-radius:24px;padding:18px;min-height:520px;box-shadow:0 30px 60px -30px #00000088}
+.kds-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kds-top h2{font-size:24px;color:#fff}
+.kds-top small{color:#8b95a5}
+.live{display:inline-flex;align-items:center;gap:6px;color:#4ade80;font-weight:600;font-size:14px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80}
+.clear{background:var(--kds2);color:#c7cdd6;border:1px solid #262c36;padding:0 12px;font-size:14px}
+.tix{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tk{background:var(--kds2);border:1px solid #262c36;border-radius:16px;overflow:hidden}
+.tk header{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;background:#232934}
+.tk header h3{font-size:22px;color:#fff}
+.tk header span{color:#8b95a5;font-size:13px}
+.tk.New header{background:var(--acc)}.tk.New header span{color:#ffe4d3}
+.tk.Preparing header{background:#b45309}.tk.Ready header{background:var(--ok)}
+.tk ul{list-style:none;margin:0;padding:10px 14px}
+.tk li{padding:4px 0;border-bottom:1px dashed #2c333e}
+.tk li b{color:var(--acc2);margin-right:6px}
+.tk .act{padding:0 14px 14px}
+.tk .act button{width:100%;background:#2b323d;color:#fff;font-weight:700}
+.tk.New .act button{background:#fff;color:var(--kds)}
+.none{color:#8b95a5;border:1px dashed #2c333e;border-radius:16px;padding:30px 16px;text-align:center}
+
+/* whatsapp */
+.wa .screen{height:620px}
+.wa-top{background:#075e54;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6b3a1f,#ff6b1a);display:grid;place-items:center;font:700 15px Outfit,sans-serif;color:#fff;flex:none}
+.wa-top small{display:block;color:#cfe9e4;font-size:12px}
+.wa-body{flex:1;overflow-y:auto;background:light-dark(#efeae2,#0b141a);padding:14px}
+.bub{background:light-dark(#fff,#202c33);color:var(--ink);border-radius:0 12px 12px 12px;padding:10px 12px;max-width:92%;font-size:14.5px;margin-bottom:10px;box-shadow:0 1px 1px #0000001a}
+.bub .head{font-weight:700}
+.bub table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.bub td{padding:2px 0}.bub td:last-child{text-align:right}
+.bub .tot td{border-top:1px solid var(--line);font-weight:700;padding-top:6px}
+.bub time{display:block;text-align:right;font-size:11px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:12px 4px 0}
+
+/* value + cta */
+.value{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding-bottom:28px}
+.value div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.value b{display:block;font:700 30px Outfit,sans-serif;color:var(--acc)}
+.cta{background:var(--esp);color:#fff}
+.cta .wrap{padding-top:32px;padding-bottom:36px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.cta h2{font-size:clamp(28px,5vw,40px)}
+.cta p{color:#e6cdbb;margin:8px 0 0}
+.cta a{display:inline-flex;align-items:center;min-height:50px;background:var(--acc);color:#fff;font-weight:700;padding:0 22px;border-radius:14px;text-decoration:none}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:9;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){.phone{padding:0;background:none;box-shadow:none;border-radius:0}.screen,.wa .screen{height:auto;border-radius:22px;border:1px solid var(--line)}.notch{display:none}.scroll{overflow:visible}.items{padding-bottom:20px}.cart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6}.wa-body{min-height:360px}.kds{border-radius:20px;padding:14px}}
+@media(prefers-reduced-motion:no-preference){.toast{transition:opacity .25s}.tk.New{animation:pop .5s}@keyframes pop{from{transform:scale(.94);opacity:.3}}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand">Scalio · QR ordering for cafes</div>
+      <h1>Guests scan. Order. <span>Kitchen gets it.</span></h1>
+      <p>Try it yourself below: order from the table on the phone, watch the ticket land on the kitchen screen, and see the bill your guest gets on WhatsApp.</p>
+      <div class="pills"><span>No app to download</span><span>Order straight to kitchen</span><span>Bill on WhatsApp</span><span>Guest number saved</span></div>
+      <div class="sample">Live demo with a sample cafe and menu.</div>
+    </div>
+    <svg viewBox="0 0 420 300" role="img" aria-label="A phone scanning the QR stand on a cafe table, with a coffee cup">
+      <ellipse cx="210" cy="270" rx="200" ry="22" fill="#ffffff10"/>
+      <rect x="20" y="230" width="380" height="16" rx="8" fill="#8a5432"/>
+      <rect x="60" y="246" width="14" height="50" fill="#6b3a1f"/><rect x="346" y="246" width="14" height="50" fill="#6b3a1f"/>
+      <g transform="translate(70 118)">
+        <path d="M10 0h90l10 112H0z" fill="#fff"/>
+        <rect x="22" y="16" width="66" height="66" rx="4" fill="#22140c"/>
+        <g fill="#fff">
+          <rect x="28" y="22" width="18" height="18"/><rect x="64" y="22" width="18" height="18"/><rect x="28" y="58" width="18" height="18"/>
+          <rect x="32" y="26" width="10" height="10" fill="#22140c"/><rect x="68" y="26" width="10" height="10" fill="#22140c"/><rect x="32" y="62" width="10" height="10" fill="#22140c"/>
+          <rect x="52" y="22" width="6" height="6"/><rect x="52" y="34" width="6" height="6"/><rect x="58" y="46" width="6" height="6"/><rect x="64" y="58" width="6" height="6"/><rect x="76" y="64" width="6" height="12"/><rect x="52" y="64" width="6" height="12"/><rect x="40" y="46" width="12" height="6"/>
+        </g>
+        <text x="55" y="100" fill="#22140c" font-family="Outfit" font-weight="700" font-size="12" text-anchor="middle">TABLE 4</text>
+      </g>
+      <g transform="translate(250 150)">
+        <path d="M8 20h66l-6 60a8 8 0 0 1-8 7H22a8 8 0 0 1-8-7z" fill="#fff"/>
+        <path d="M74 30h10a14 14 0 0 1 0 28h-8" fill="none" stroke="#fff" stroke-width="7"/>
+        <ellipse cx="41" cy="22" rx="33" ry="6" fill="#6b3a1f"/>
+        <path d="M30 0c-6 8 6 10 0 18M46 -4c-6 8 6 10 0 18" stroke="#ffffff66" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(168 20) rotate(-12)">
+        <rect width="96" height="176" rx="16" fill="#0b0b0c"/>
+        <rect x="6" y="8" width="84" height="160" rx="11" fill="#fff"/>
+        <rect x="6" y="8" width="84" height="38" rx="11" fill="#6b3a1f"/>
+        <rect x="14" y="56" width="20" height="20" rx="6" fill="#ff6b1a"/><rect x="40" y="58" width="40" height="6" rx="3" fill="#e5d6cb"/><rect x="40" y="68" width="26" height="6" rx="3" fill="#e5d6cb"/>
+        <rect x="14" y="84" width="20" height="20" rx="6" fill="#ffb020"/><rect x="40" y="86" width="40" height="6" rx="3" fill="#e5d6cb"/><rect x="40" y="96" width="26" height="6" rx="3" fill="#e5d6cb"/>
+        <rect x="14" y="112" width="20" height="20" rx="6" fill="#7b4a2d"/><rect x="40" y="114" width="40" height="6" rx="3" fill="#e5d6cb"/><rect x="40" y="124" width="26" height="6" rx="3" fill="#e5d6cb"/>
+        <rect x="12" y="144" width="72" height="18" rx="7" fill="#ff6b1a"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Demo steps"><div class="wrap" role="tablist">
+  <button role="tab" data-v="menu" aria-selected="true"><i>1</i>Guest orders</button>
+  <button role="tab" data-v="kitchen" aria-selected="false"><i>2</i>Kitchen screen <span class="badge" id="kn" hidden></span></button>
+  <button role="tab" data-v="bill" aria-selected="false"><i>3</i>WhatsApp bill</button>
+</div></nav>
+
+<main class="wrap">
+  <div class="stage">
+    <section class="pane on" id="p-menu" aria-label="Guest phone">
+      <p class="label"><b>1. Guest's phone</b> after scanning the table QR</p>
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="scroll">
+          <div class="cafe"><h2>Brew House</h2><div class="row"><span>Cafe · Open till 11 pm</span><select id="tbl" aria-label="Table number"></select></div></div>
+          <div id="track"></div>
+          <div class="cats" id="cats"></div>
+          <div class="items" id="items"></div>
+        </div>
+        <div class="cart" id="cart" hidden><div><b id="cq"></b><small id="ct"></small></div><button id="place">Place order</button></div>
+      </div></div>
+    </section>
+
+    <section class="pane" id="p-kitchen" aria-label="Kitchen screen">
+      <p class="label"><b>2. Kitchen screen</b> orders appear instantly</p>
+      <div class="kds">
+        <div class="kds-top"><div><h2>Brew House kitchen</h2><span class="live">Live</span></div><button class="clear" id="clear">Clear demo orders</button></div>
+        <div class="tix" id="tix"></div>
+      </div>
+    </section>
+
+    <section class="pane wa" id="p-bill" aria-label="WhatsApp bill">
+      <p class="label"><b>3. Guest's WhatsApp</b> bill arrives on its own</p>
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="wa-top"><div class="av">BH</div><div><b>Brew House</b><small>Business account</small></div></div>
+        <div class="wa-body" id="wa"></div>
+      </div></div>
+      <p class="note">Every guest who orders is saved in your list, so you can bring them back with offers on WhatsApp.</p>
+    </section>
+  </div>
+
+  <div class="value">
+    <div><b>0</b>apps for your guest to download. Any phone camera works.</div>
+    <div><b>1 tap</b>and the order is on your kitchen screen, with the table number.</div>
+    <div><b>100%</b>of ordering guests saved with their WhatsApp number.</div>
+    <div><b>Your</b>menu, prices and tables. Change items any time.</div>
+  </div>
+</main>
+
+<section class="cta"><div class="wrap">
+  <div><h2>Want this in your cafe?</h2><p>We set it up with your menu and tables. Costs less than most QR systems. — Akshi, Founder, Scalio</p></div>
+  <a href="https://calendly.com/jainakshi91/30min">Book a 15-min demo call</a>
+</div></section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const I={
+ cup:'<path d="M8 16h30v12a13 13 0 0 1-13 13h-4A13 13 0 0 1 8 28z" fill="#fff"/><path d="M38 20h4a6 6 0 0 1 0 12h-4" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 4c-3 4 3 5 0 9M27 2c-3 4 3 5 0 9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ ice:'<path d="M12 10h24l-3 32H15z" fill="#fff"/><rect x="16" y="16" width="7" height="7" rx="2" fill="#bfe3ff"/><rect x="25" y="22" width="7" height="7" rx="2" fill="#bfe3ff"/><path d="M28 2l-4 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ fries:'<g fill="#ffd54a"><rect x="14" y="4" width="5" height="22" rx="2"/><rect x="21" y="2" width="5" height="24" rx="2"/><rect x="28" y="5" width="5" height="21" rx="2"/></g><path d="M9 20h30l-4 22H13z" fill="#fff"/>',
+ bread:'<path d="M6 24c0-10 8-16 18-16s18 6 18 16v12H6z" fill="#ffe3b3"/><path d="M14 20l4 6M22 18l4 6M30 20l4 6" stroke="#c2803a" stroke-width="3" stroke-linecap="round"/>',
+ sand:'<path d="M4 34L24 8l20 26z" fill="#ffe3b3"/><path d="M8 34h32v5H8z" fill="#fff"/><path d="M10 30h28" stroke="#7ed957" stroke-width="4"/>',
+ pizza:'<path d="M24 44L4 8a40 40 0 0 1 40 0z" fill="#ffd166"/><path d="M4 8a40 40 0 0 1 40 0l-3 5a34 34 0 0 0-34 0z" fill="#e8a24a"/><circle cx="20" cy="18" r="3.5" fill="#d1495b"/><circle cx="29" cy="25" r="3.5" fill="#d1495b"/><circle cx="23" cy="32" r="3" fill="#7ed957"/>',
+ cake:'<path d="M6 22h36v18H6z" fill="#fff"/><path d="M6 22c4-6 32-6 36 0" fill="#ffd1e0"/><path d="M6 30h36" stroke="#ff8fb1" stroke-width="3"/><circle cx="24" cy="12" r="4" fill="#d1495b"/>',
+ brownie:'<rect x="6" y="20" width="36" height="20" rx="4" fill="#5a3322"/><path d="M14 20c2-8 18-8 20 0" fill="#fff"/><path d="M10 26h28" stroke="#3a1f12" stroke-width="2"/>'
+};
+const M=[
+ ["Coffee","Cappuccino",160,"Double shot, velvety milk foam","cup","#7b4a2d",1],
+ ["Coffee","Iced Americano",150,"Cold, bold, no sugar","ice","#3b6ea5",0],
+ ["Coffee","Hazelnut Cold Coffee",190,"Blended with a scoop of ice cream","ice","#a0643a",1],
+ ["Coffee","Masala Chai",90,"Ginger, cardamom, slow boiled","cup","#c0773a",0],
+ ["Food","Peri Peri Fries",140,"Crispy, tossed in peri peri","fries","#e0612b",1],
+ ["Food","Cheese Garlic Bread",170,"4 pieces, extra mozzarella","bread","#d99a2b",0],
+ ["Food","Paneer Tikka Sandwich",210,"Grilled, mint mayo","sand","#3d8b4a",0],
+ ["Food","Farmhouse Pizza",320,"8 inch, thin crust","pizza","#c4472b",1],
+ ["Dessert","Brownie Sundae",180,"Warm brownie, vanilla ice cream","brownie","#8a4b2b",1],
+ ["Dessert","Blueberry Cheesecake",220,"Baked, single slice","cake","#6b4fa0",0]
+].map(([c,n,p,d,ic,col,best],i)=>({id:i,c,n,p,d,ic,col,best}));
+const ST=["New","Preparing","Ready","Served"];
+const $=id=>document.getElementById(id);
+const K="bh-demo-orders-v2";
+let cat="Coffee",cart={},view="menu",mine=null;
+let mem=[];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(Array.isArray(v))return v}catch(e){}return mem};
+const save=o=>{mem=o;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}bc?.postMessage(1)};
+const bc=("BroadcastChannel" in self)?new BroadcastChannel(K):null;
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"just now":m+" min ago"};
+const tbl=()=>$("tbl").value;
+
+$("tbl").innerHTML=Array.from({length:12},(_,i)=>`<option${i==3?" selected":""}>Table ${i+1}</option>`).join("");
+$("tbl").onchange=drawItems;
+
+function drawCats(){$("cats").innerHTML=["Coffee","Food","Dessert"].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join("")}
+function drawItems(){
+ $("items").innerHTML=M.filter(m=>m.c==cat).map(m=>{const q=cart[m.id]||0;return `<div class="item"><div class="pic" style="background:${m.col}">${m.best?'<span class="best">Bestseller</span>':""}<svg viewBox="0 0 48 48" aria-hidden="true">${I[m.ic]}</svg></div><div><h3><span class="veg" aria-label="Veg"></span>${esc(m.n)}</h3><p>${esc(m.d)}</p><div class="foot"><b>${rs(m.p)}</b>${q?`<div class="qty"><button data-m="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><b>${q}</b><button data-p="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" data-p="${m.id}">Add</button>`}</div></div></div>`}).join("");
+ const n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.entries(cart).reduce((a,[i,q])=>a+M[i].p*q,0);
+ $("cart").hidden=!n;$("cq").textContent=n+(n==1?" item":" items")+" · "+rs(t);$("ct").textContent=tbl()+" · plus GST";
+}
+function drawTrack(){
+ const o=load().find(x=>x.no===mine);
+ if(!o){$("track").innerHTML="";return}
+ const s=ST.indexOf(o.st);
+ $("track").innerHTML=`<div class="track"><h4><span>Order #${o.no} · ${esc(o.st=="New"?"Sent to kitchen":o.st)}</span><span>${esc(o.table)}</span></h4><div class="bar">${ST.map((_,i)=>`<div class="${i<=s?"on":""}"></div>`).join("")}</div><small><span>Placed</span><span>Preparing</span><span>Ready</span><span>Served</span></small></div>`;
+}
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;drawCats();drawItems()}};
+$("items").onclick=e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p)cart[p.dataset.p]=(cart[p.dataset.p]||0)+1;if(m){cart[m.dataset.m]--;if(!cart[m.dataset.m])delete cart[m.dataset.m]}drawItems()};
+$("place").onclick=()=>{
+ const items=Object.entries(cart).map(([i,q])=>[M[i].n,q,M[i].p]);if(!items.length)return;
+ const o=load().slice(),no=101+o.length;
+ o.unshift({no,table:tbl(),items,time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}),st:"New",at:Date.now()});
+ mine=no;save(o);cart={};drawAll();
+ toast("Order sent to the kitchen");
+ if(innerWidth<1100)setTimeout(()=>go("kitchen"),900);
+};
+function drawK(){
+ const o=load().filter(x=>x.st!=="Served"),fresh=o.filter(x=>x.st=="New").length;
+ $("kn").hidden=!fresh;$("kn").textContent=fresh;
+ $("tix").innerHTML=o.length?o.map(x=>{const nx=ST[ST.indexOf(x.st)+1];return `<div class="tk ${x.st}"><header><h3>${esc(x.table)}</h3><span>#${x.no} · ${ago(x.at)}</span></header><ul>${x.items.map(([n,q])=>`<li><b>${q}×</b>${esc(n)}</li>`).join("")}</ul><div class="act"><button data-no="${x.no}">${x.st=="New"?"Start preparing":x.st=="Preparing"?"Mark ready":"Mark served"}</button></div></div>`}).join(""):`<div class="none">No open orders. Place one from the guest phone and it lands here with the table number.</div>`;
+}
+$("tix").onclick=e=>{const b=e.target.closest("[data-no]");if(!b)return;const o=load().slice(),x=o.find(x=>x.no==b.dataset.no);x.st=ST[ST.indexOf(x.st)+1];save(o);drawAll();if(x.st=="Ready")toast(x.table+" is ready to serve")};
+$("clear").onclick=()=>{save([]);mine=null;drawAll()};
+function drawB(){
+ const o=load()[0];
+ if(!o){$("wa").innerHTML=`<div class="bub">Hi! Place an order on the guest phone and your bill will show up here.<time>now</time></div>`;return}
+ const sub=o.items.reduce((a,[,q,p])=>a+p*q,0),g=Math.round(sub*.05);
+ $("wa").innerHTML=`<div class="bub"><div class="head">Brew House · ${esc(o.table)}</div><div style="color:var(--mut);font-size:13px">Order #${o.no} · ${esc(o.time)}</div><table>${o.items.map(([n,q,p])=>`<tr><td>${q} × ${esc(n)}</td><td>${rs(p*q)}</td></tr>`).join("")}<tr><td>GST 5%</td><td>${rs(g)}</td></tr><tr class="tot"><td>Total</td><td>${rs(sub+g)}</td></tr></table>Thank you for visiting! See you again soon.<time>${esc(o.time)} ✓✓</time></div>`;
+}
+function drawAll(){drawItems();drawTrack();drawK();drawB()}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+function go(v){
+ view=v;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.v==v);
+ for(const p of ["menu","kitchen","bill"])$("p-"+p).classList.toggle("on",p==v);
+ if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+ if(innerWidth<1100)document.querySelector(".tabs").scrollIntoView({block:"start"});
+}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)};
+addEventListener("storage",e=>{if(e.key==K)drawAll()});
+if(bc)bc.onmessage=drawAll;
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["menu","kitchen","bill"].includes(h))go(h)});
+setInterval(drawK,30000);
+drawCats();drawAll();
+const h=location.hash.slice(1);
+if(["kitchen","bill"].includes(h))go(h);
+}
+</script>
+</body>
+</html>
