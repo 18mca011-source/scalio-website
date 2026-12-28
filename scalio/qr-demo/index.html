@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scalio · QR ordering demo for cafes</title>
+<title>Scalio · Waiting list and QR ordering demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -42,8 +42,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(min-width:1100px){.tabs{display:none}}
 
 /* stage */
-.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 40px}
-@media(min-width:1100px){.stage{grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(0,340px);align-items:start}.pane{display:block!important}}
+.stage{scroll-margin-top:66px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 40px}
+@media(min-width:1100px){.stage{grid-template-columns:minmax(0,380px) minmax(0,1fr) minmax(0,320px);align-items:start}.pane{display:block!important}}
 .pane{display:none}.pane.on{display:block}
 .label{font:600 14px Inter,sans-serif;color:var(--mut);margin:0 0 10px;display:flex;gap:8px;align-items:center}
 .label b{color:var(--ink)}
@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .cart button{background:var(--acc);font-weight:700;padding:0 18px}
 
 /* kitchen */
-.kds{background:var(--kds);color:#e9edf3;border-radius:24px;padding:18px;min-height:520px;box-shadow:0 30px 60px -30px #00000088}
+.kds{background:var(--kds);color:#e9edf3;border-radius:24px;padding:18px;min-height:300px;box-shadow:0 30px 60px -30px #00000088}
 .kds-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .kds-top h2{font-size:24px;color:#fff}
 .kds-top small{color:#8b95a5}
@@ -108,6 +108,58 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .tk .act button{width:100%;background:#2b323d;color:#fff;font-weight:700}
 .tk.New .act button{background:#fff;color:var(--kds)}
 .none{color:#8b95a5;border:1px dashed #2c333e;border-radius:16px;padding:30px 16px;text-align:center}
+
+/* guest phone: waiting list */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 12px 10px;padding:4px;background:var(--bg);border-radius:14px}
+.seg button{min-height:44px;border-radius:11px;font-weight:600;font-size:15px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#4a3426);color:var(--ink);box-shadow:0 1px 4px #00000026}
+.cafe .call{background:#fff;color:#3a1f12;font-weight:700;padding:0 14px;width:100%;margin-top:12px}
+.cafe .call:disabled{background:#ffffff2b;color:#fff;cursor:default}
+.join{padding:18px;display:grid;gap:14px}
+.join h3,.spot h3{font-size:24px}
+.join p{margin:0;color:var(--mut);font-size:15px}
+.join label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.join input,.join select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px;width:100%}
+.join input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.err{color:light-dark(#b42318,#ff9b8f)!important;font-weight:600}
+.big{background:var(--acc);color:#fff;font-weight:700;min-height:50px;padding:0 18px;width:100%}
+.big:disabled{opacity:.55;cursor:default}
+.plain{width:100%;color:var(--mut);font-weight:600;font-size:15px}
+.spot{padding:18px;display:grid;gap:14px}
+.no{background:linear-gradient(135deg,#3a1f12,#6b3a1f);color:#fff;border-radius:20px;padding:20px;text-align:center}
+.no.ok{background:#15803d}
+.no b{display:block;font:800 64px/1 Outfit,sans-serif;margin:4px 0}
+.no.ok b{font-size:48px}
+.line{list-style:none;margin:0;padding:0}
+.line li{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;font-size:15px}
+.line li.me{background:light-dark(#fff0e5,#3a2212);font-weight:700}
+.line span{color:var(--mut);font-weight:500}
+
+/* manager */
+.stack2{display:contents}
+@media(min-width:1100px){.stack2{display:grid;gap:24px}}
+.mgr{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 30px 60px -40px #00000088}
+.mgr>.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mgr h2{font-size:24px}
+.mgr h3{font-size:18px;margin:18px 0 8px}
+.reset{border:1px solid var(--line);padding:0 14px;font-size:14px;font-weight:600}
+.alert{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#b42318;color:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
+.alert.sent{background:#15803d}
+.alert b{font:700 19px Outfit,sans-serif;display:block}
+.alert small{font-size:14px}
+.alert button{background:#fff;color:#1f140e;font-weight:700;padding:0 16px}
+.party{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.party small{display:block;color:var(--mut);font-size:14px}
+.party .do{display:flex;gap:8px}
+.party select{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 8px}
+.party .do button{background:var(--acc);color:#fff;font-weight:700;padding:0 16px}
+.you{background:var(--acc2);color:#3a1f00;font:700 12px Inter,sans-serif;border-radius:7px;padding:2px 7px;margin-left:6px}
+.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.floor button,.floor div{border-radius:12px;min-height:54px;padding:6px;text-align:center;font-size:13px;line-height:1.3}
+.floor b{display:block;font:700 17px Outfit,sans-serif}
+.floor button{background:light-dark(#22140c,#4a3426);color:#fff}
+.floor div{border:2px dashed var(--ok)}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
 
 /* whatsapp */
 .wa .screen{height:620px}
@@ -134,19 +186,22 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .cta a{display:inline-flex;align-items:center;min-height:50px;background:var(--acc);color:#fff;font-weight:700;padding:0 22px;border-radius:14px;text-decoration:none}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:9;opacity:0;pointer-events:none}
 .toast.on{opacity:1}
-@media(max-width:600px){.phone{padding:0;background:none;box-shadow:none;border-radius:0}.screen,.wa .screen{height:auto;border-radius:22px;border:1px solid var(--line)}.notch{display:none}.scroll{overflow:visible}.items{padding-bottom:20px}.cart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6}.wa-body{min-height:360px}.kds{border-radius:20px;padding:14px}}
+@media(max-width:600px){.phone{padding:0;background:none;box-shadow:none;border-radius:0}.screen,.wa .screen{height:auto;border-radius:22px;border:1px solid var(--line)}.notch{display:none}.scroll{overflow:visible}.items{padding-bottom:20px}.cart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6}.wa-body{min-height:360px}.mgr{border-radius:20px;padding:14px}.kds{border-radius:20px;padding:14px}}
 @media(prefers-reduced-motion:no-preference){.toast{transition:opacity .25s}.tk.New{animation:pop .5s}@keyframes pop{from{transform:scale(.94);opacity:.3}}}
+@media(max-width:600px){.tabs .wrap{gap:6px;padding-left:12px;padding-right:12px}.tabs button{flex:1 0 auto;justify-content:center;padding:0 9px;font-size:15px}.tabs button i{display:none}.label{flex-wrap:wrap;gap:2px 8px}}
+.toast{white-space:nowrap}
+:root:not([data-theme=light]) :is(.tabs button[aria-selected=true],.cats button[aria-pressed=true]){background:light-dark(#22140c,#4a3426);border-color:light-dark(#22140c,#4a3426)}
 </style>
 </head>
 <body>
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="brand">Scalio · QR ordering for cafes</div>
-      <h1>Guests scan. Order. <span>Kitchen gets it.</span></h1>
-      <p>Try it yourself below: order from the table on the phone, watch the ticket land on the kitchen screen, and see the bill your guest gets on WhatsApp.</p>
-      <div class="pills"><span>No app to download</span><span>Order straight to kitchen</span><span>Bill on WhatsApp</span><span>Guest number saved</span></div>
-      <div class="sample">Live demo with a sample cafe and menu.</div>
+      <div class="brand">Scalio · Waiting list and QR ordering for restaurants</div>
+      <h1>Join the line. Order. <span>Kitchen gets it.</span></h1>
+      <p>Try it yourself below: join the waiting list as a guest, get a table from the manager, send an order to the kitchen and call a waiter, all from the phone.</p>
+      <div class="pills"><span>No app to download</span><span>Live waiting list</span><span>Order straight to kitchen</span><span>Call waiter from the phone</span></div>
+      <div class="sample">Demo with a sample cafe, guests and menu. No real messages are sent.</div>
     </div>
     <svg viewBox="0 0 420 300" role="img" aria-label="A phone scanning the QR stand on a cafe table, with a coffee cup">
       <ellipse cx="210" cy="270" rx="200" ry="22" fill="#ffffff10"/>
@@ -160,7 +215,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
           <rect x="32" y="26" width="10" height="10" fill="#22140c"/><rect x="68" y="26" width="10" height="10" fill="#22140c"/><rect x="32" y="62" width="10" height="10" fill="#22140c"/>
           <rect x="52" y="22" width="6" height="6"/><rect x="52" y="34" width="6" height="6"/><rect x="58" y="46" width="6" height="6"/><rect x="64" y="58" width="6" height="6"/><rect x="76" y="64" width="6" height="12"/><rect x="52" y="64" width="6" height="12"/><rect x="40" y="46" width="12" height="6"/>
         </g>
-        <text x="55" y="100" fill="#22140c" font-family="Outfit" font-weight="700" font-size="12" text-anchor="middle">TABLE 4</text>
+        <text x="55" y="100" fill="#22140c" font-family="Outfit" font-weight="700" font-size="12" text-anchor="middle">TABLE 1</text>
       </g>
       <g transform="translate(250 150)">
         <path d="M8 20h66l-6 60a8 8 0 0 1-8 7H22a8 8 0 0 1-8-7z" fill="#fff"/>
@@ -182,20 +237,35 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 </section>
 
 <nav class="tabs" aria-label="Demo steps"><div class="wrap" role="tablist">
-  <button role="tab" data-v="menu" aria-selected="true"><i>1</i>Guest orders</button>
-  <button role="tab" data-v="kitchen" aria-selected="false"><i>2</i>Kitchen screen <span class="badge" id="kn" hidden></span></button>
-  <button role="tab" data-v="bill" aria-selected="false"><i>3</i>WhatsApp bill</button>
+  <button role="tab" data-v="guest" aria-selected="true"><i>1</i>Guest</button>
+  <button role="tab" data-v="manager" aria-selected="false"><i>2</i>Manager <span class="badge" id="mn" hidden></span></button>
+  <button role="tab" data-v="kitchen" aria-selected="false"><i>3</i>Kitchen <span class="badge" id="kn" hidden></span></button>
+  <button role="tab" data-v="bill" aria-selected="false"><i>4</i>WhatsApp</button>
 </div></nav>
 
 <main class="wrap">
   <div class="stage">
-    <section class="pane on" id="p-menu" aria-label="Guest phone">
-      <p class="label"><b>1. Guest's phone</b> after scanning the table QR</p>
+    <section class="pane on" id="p-guest" aria-label="Guest phone">
+      <p class="label"><b>1. Guest's phone</b> after scanning the QR</p>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
-        <div class="scroll">
-          <div class="cafe"><h2>Brew House</h2><div class="row"><span>Cafe · Open till 11 pm</span><select id="tbl" aria-label="Table number"></select></div></div>
-          <div id="track"></div>
+        <div class="seg" id="seg"><button data-g="wait" aria-pressed="true">Waiting list</button><button data-g="menu" aria-pressed="false">Table menu</button></div>
+        <div class="scroll" id="g-wait">
+          <form class="join" id="join" novalidate>
+            <h3>Brew House waiting list</h3>
+            <p id="ahead"></p>
+            <label for="jn">Your name<input id="jn" autocomplete="off" maxlength="24" placeholder="Priya"></label>
+            <label for="jp">WhatsApp number<input id="jp" type="tel" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="98765 43210"></label>
+            <label for="js">How many people<select id="js"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+            <p class="err" id="je" role="alert" hidden></p>
+            <button class="big">Join the waiting list</button>
+            <p>This is a demo, so any 10 digit number works. The number is not saved.</p>
+          </form>
+          <div class="spot" id="spot" aria-live="polite" hidden></div>
+        </div>
+        <div class="scroll" id="g-menu" hidden>
+          <div class="cafe"><h2>Brew House</h2><div class="row"><span>Cafe · Open till 11 pm</span><select id="tbl" aria-label="Table number"></select></div><button class="call" id="call">Call waiter</button></div>
+          <div id="track" aria-live="polite"></div>
           <div class="cats" id="cats"></div>
           <div class="items" id="items"></div>
         </div>
@@ -203,35 +273,48 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
       </div></div>
     </section>
 
-    <section class="pane" id="p-kitchen" aria-label="Kitchen screen">
-      <p class="label"><b>2. Kitchen screen</b> orders appear instantly</p>
-      <div class="kds">
-        <div class="kds-top"><div><h2>Brew House kitchen</h2><span class="live">Live</span></div><button class="clear" id="clear">Clear demo orders</button></div>
-        <div class="tix" id="tix"></div>
+    <div class="stack2">
+    <section class="pane" id="p-manager" aria-label="Manager screen">
+      <p class="label"><b>2. Manager screen</b> waiting list, tables and waiter calls</p>
+      <div class="mgr">
+        <div class="top"><h2>Front desk</h2><button class="reset" id="reset">Restart demo</button></div>
+        <div id="alerts" aria-live="assertive"></div>
+        <h3 id="wh"></h3><div id="line"></div>
+        <h3>Tables</h3><div class="floor" id="floor"></div>
+        <p class="hint">Dashed tables are free. Tap a busy table when its guests leave.</p>
       </div>
     </section>
 
+    <section class="pane" id="p-kitchen" aria-label="Kitchen screen">
+      <p class="label"><b>3. Kitchen screen</b> orders appear instantly</p>
+      <div class="kds">
+        <div class="kds-top"><h2>Brew House kitchen</h2><span class="live">Live</span></div>
+        <div class="tix" id="tix"></div>
+      </div>
+    </section>
+    </div>
+
     <section class="pane wa" id="p-bill" aria-label="WhatsApp bill">
-      <p class="label"><b>3. Guest's WhatsApp</b> bill arrives on its own</p>
+      <p class="label"><b>4. Guest's WhatsApp</b> updates and bill</p>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="wa-top"><div class="av">BH</div><div><b>Brew House</b><small>Business account</small></div></div>
         <div class="wa-body" id="wa"></div>
       </div></div>
-      <p class="note">Every guest who orders is saved in your list, so you can bring them back with offers on WhatsApp.</p>
+      <p class="note">A preview of the messages your guest would get. Nothing is really sent in this demo.</p>
     </section>
   </div>
 
   <div class="value">
     <div><b>0</b>apps for your guest to download. Any phone camera works.</div>
     <div><b>1 tap</b>and the order is on your kitchen screen, with the table number.</div>
-    <div><b>100%</b>of ordering guests saved with their WhatsApp number.</div>
+    <div><b>No register</b>Guests see their own place in the line on their phone.</div>
     <div><b>Your</b>menu, prices and tables. Change items any time.</div>
   </div>
 </main>
 
 <section class="cta"><div class="wrap">
-  <div><h2>Want this in your cafe?</h2><p>We set it up with your menu and tables. Costs less than most QR systems. — Akshi, Founder, Scalio</p></div>
+  <div><h2>Want this in your restaurant?</h2><p>We set it up with your menu and tables. Costs less than most QR systems. — Akshi, Founder, Scalio</p></div>
   <a href="https://calendly.com/jainakshi91/30min">Book a 15-min demo call</a>
 </div></section>
 
@@ -261,73 +344,130 @@ const M=[
  ["Dessert","Brownie Sundae",180,"Warm brownie, vanilla ice cream","brownie","#8a4b2b",1],
  ["Dessert","Blueberry Cheesecake",220,"Baked, single slice","cake","#6b4fa0",0]
 ].map(([c,n,p,d,ic,col,best],i)=>({id:i,c,n,p,d,ic,col,best}));
-const ST=["New","Preparing","Ready","Served"];
+const ST=["New","Preparing","Ready","Served"],SAY={New:"Sent to kitchen",Preparing:"Accepted, being prepared",Ready:"Ready",Served:"Served"};
+const CAP=[4,2,2,4,4,4,4,4,6,6,6,8];
 const $=id=>document.getElementById(id);
-const K="bh-demo-orders-v2";
-let cat="Coffee",cart={},view="menu",mine=null;
-let mem=[];
-const load=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(Array.isArray(v))return v}catch(e){}return mem};
-const save=o=>{mem=o;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}bc?.postMessage(1)};
+const K="bh-demo-v3";
+const seed=()=>{const n=Date.now(),m=6e4;return {next:4,g:{id:1,wid:0,table:1,seated:false},q:[{id:1,name:"Rohan",size:2,at:n-11*m,st:"wait"},{id:2,name:"Mehta family",size:5,at:n-6*m,st:"wait"}],busy:[2,3,5,6,7,8,9,10,11],calls:[],orders:[]}};
+let mem=seed(),cat="Coffee",cart={},mode="wait",rang=null;
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.q&&v.orders)return v}catch(e){}return mem};
 const bc=("BroadcastChannel" in self)?new BroadcastChannel(K):null;
+const up=fn=>{const s=load();fn(s);mem=s;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}bc?.postMessage(1);drawAll()};
 const rs=n=>"₹"+n.toLocaleString("en-IN");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"just now":m+" min ago"};
-const tbl=()=>$("tbl").value;
+const clock=t=>new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+const people=n=>n+(n==1?" person":" people");
+const inLine=s=>s.q.filter(p=>p.st=="wait");
+const isWaiting=s=>inLine(s).some(p=>p.id==s.g.wid);
+const narrow=()=>innerWidth<1100;
 
-$("tbl").innerHTML=Array.from({length:12},(_,i)=>`<option${i==3?" selected":""}>Table ${i+1}</option>`).join("");
-$("tbl").onchange=drawItems;
+$("tbl").innerHTML=CAP.map((_,i)=>`<option value="${i+1}">Table ${i+1}</option>`).join("");
+$("tbl").onchange=e=>up(s=>{s.g.table=+e.target.value});
 
-function drawCats(){$("cats").innerHTML=["Coffee","Food","Dessert"].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join("")}
-function drawItems(){
- $("items").innerHTML=M.filter(m=>m.c==cat).map(m=>{const q=cart[m.id]||0;return `<div class="item"><div class="pic" style="background:${m.col}">${m.best?'<span class="best">Bestseller</span>':""}<svg viewBox="0 0 48 48" aria-hidden="true">${I[m.ic]}</svg></div><div><h3><span class="veg" aria-label="Veg"></span>${esc(m.n)}</h3><p>${esc(m.d)}</p><div class="foot"><b>${rs(m.p)}</b>${q?`<div class="qty"><button data-m="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><b>${q}</b><button data-p="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" data-p="${m.id}">Add</button>`}</div></div></div>`}).join("");
- const n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.entries(cart).reduce((a,[i,q])=>a+M[i].p*q,0);
- $("cart").hidden=!n;$("cq").textContent=n+(n==1?" item":" items")+" · "+rs(t);$("ct").textContent=tbl()+" · plus GST";
+/* waiting list, guest side */
+function drawWait(s){
+ const w=inLine(s),i=w.findIndex(p=>p.id==s.g.wid),form=i<0&&!s.g.seated;
+ $("join").hidden=!form;$("spot").hidden=form;
+ $("ahead").textContent=w.length?w.length+(w.length==1?" group is":" groups are")+" waiting now.":"No one is waiting right now.";
+ if(form)return;
+ $("spot").innerHTML=s.g.seated?`<div class="no ok">Your table is ready<b>Table ${s.g.table}</b>Please come to the front desk</div><button class="big" data-a="menu">Open the menu</button>`
+ :`<div class="no">Your place in the line<b>${i+1}</b>${i?i+(i==1?" group":" groups")+" ahead of you":"You are next"}</div><ul class="line">${w.map((p,n)=>`<li class="${p.id==s.g.wid?"me":""}">${n+1}. ${esc(p.name)}${p.id==s.g.wid?" (you)":""}<span>${people(p.size)}</span></li>`).join("")}</ul><button class="big" data-a="menu">See the menu while you wait</button><button class="plain" data-a="leave">Leave the line</button>`;
 }
-function drawTrack(){
- const o=load().find(x=>x.no===mine);
- if(!o){$("track").innerHTML="";return}
- const s=ST.indexOf(o.st);
- $("track").innerHTML=`<div class="track"><h4><span>Order #${o.no} · ${esc(o.st=="New"?"Sent to kitchen":o.st)}</span><span>${esc(o.table)}</span></h4><div class="bar">${ST.map((_,i)=>`<div class="${i<=s?"on":""}"></div>`).join("")}</div><small><span>Placed</span><span>Preparing</span><span>Ready</span><span>Served</span></small></div>`;
+$("join").onsubmit=e=>{
+ e.preventDefault();
+ const name=$("jn").value.trim(),ph=$("jp").value.replace(/\D/g,""),bad=!name?"Please enter your name.":ph.length!=10?"Please enter a 10 digit number.":"";
+ $("je").hidden=!bad;$("je").textContent=bad;if(bad){(name?$("jp"):$("jn")).focus();return}
+ up(s=>{const id=s.next++;s.q.push({id,name,size:+$("js").value,at:Date.now(),st:"wait"});s.g={...s.g,wid:id,name,at:Date.now()}});
+ e.target.reset();toast("You are on the waiting list");
+};
+$("spot").onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(a=="menu")setMode("menu");if(a=="leave")up(s=>{s.q=s.q.filter(p=>p.id!=s.g.wid);s.g.wid=0})};
+function setMode(m){mode=m;for(const b of $("seg").children)b.setAttribute("aria-pressed",b.dataset.g==m);$("g-wait").hidden=m!="wait";$("g-menu").hidden=m!="menu";drawItems()}
+$("seg").onclick=e=>{const b=e.target.closest("[data-g]");if(b)setMode(b.dataset.g)};
+
+/* menu */
+function drawCats(){$("cats").innerHTML=["Coffee","Food","Dessert"].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join("")}
+function drawItems(s=load()){
+ $("items").innerHTML=M.filter(m=>m.c==cat).map(m=>{const q=cart[m.id]||0;return `<div class="item"><div class="pic" style="background:${m.col}">${m.best?'<span class="best">Bestseller</span>':""}<svg viewBox="0 0 48 48" aria-hidden="true">${I[m.ic]}</svg></div><div><h3><span class="veg" aria-label="Veg"></span>${esc(m.n)}</h3><p>${esc(m.d)}</p><div class="foot"><b>${rs(m.p)}</b>${q?`<div class="qty"><button data-m="${m.id}" aria-label="Remove one ${esc(m.n)}">−</button><b>${q}</b><button data-p="${m.id}" aria-label="Add one ${esc(m.n)}">+</button></div>`:`<button class="add" data-p="${m.id}" aria-label="Add ${esc(m.n)}">Add</button>`}</div></div></div>`}).join("");
+ const n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.entries(cart).reduce((a,[i,q])=>a+M[i].p*q,0),w=isWaiting(s);
+ $("cart").hidden=!n||mode!="menu";$("cq").textContent=n+(n==1?" item":" items")+" · "+rs(t);
+ $("ct").textContent=w?"You can order once you have a table":"Table "+s.g.table+" · plus GST";$("place").hidden=w;
+}
+function drawTrack(s){
+ $("tbl").value=s.g.table;$("tbl").disabled=s.g.seated;$("tbl").hidden=isWaiting(s);
+ const c=s.calls.find(c=>c.table==s.g.table);
+ $("call").hidden=isWaiting(s);$("call").disabled=!!c;$("call").textContent=!c?"Call waiter":c.st=="new"?"Manager notified":"Waiter is on the way";
+ $("track").innerHTML=s.orders.filter(o=>o.g==s.g.id&&o.st!="Served").map(o=>{const n=ST.indexOf(o.st);return `<div class="track"><h4><span>Order #${o.no}</span><span>Table ${o.table}</span></h4><div>${SAY[o.st]}</div><div class="bar">${ST.map((_,i)=>`<div class="${i<=n?"on":""}"></div>`).join("")}</div><small><span>Placed</span><span>Accepted</span><span>Ready</span><span>Served</span></small></div>`}).join("");
 }
 $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;drawCats();drawItems()}};
-$("items").onclick=e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p)cart[p.dataset.p]=(cart[p.dataset.p]||0)+1;if(m){cart[m.dataset.m]--;if(!cart[m.dataset.m])delete cart[m.dataset.m]}drawItems()};
+$("items").onclick=e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p)cart[p.dataset.p]=(cart[p.dataset.p]||0)+1;if(m){cart[m.dataset.m]--;if(!cart[m.dataset.m])delete cart[m.dataset.m]}if(p||m)drawItems()};
 $("place").onclick=()=>{
- const items=Object.entries(cart).map(([i,q])=>[M[i].n,q,M[i].p]);if(!items.length)return;
- const o=load().slice(),no=101+o.length;
- o.unshift({no,table:tbl(),items,time:new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}),st:"New",at:Date.now()});
- mine=no;save(o);cart={};drawAll();
- toast("Order sent to the kitchen");
- if(innerWidth<1100)setTimeout(()=>go("kitchen"),900);
+ const items=Object.entries(cart).map(([i,q])=>[M[i].n,q,M[i].p]);if(!items.length||isWaiting(load()))return;
+ cart={};
+ up(s=>{s.g.seated=true;if(!s.busy.includes(s.g.table))s.busy.push(s.g.table);s.orders.unshift({no:101+s.orders.length,g:s.g.id,table:s.g.table,items,st:"New",at:Date.now()})});
+ toast("Order sent to the kitchen");if(narrow())setTimeout(()=>go("kitchen"),900);
 };
-function drawK(){
- const o=load().filter(x=>x.st!=="Served"),fresh=o.filter(x=>x.st=="New").length;
+$("call").onclick=()=>{
+ up(s=>{if(!s.calls.some(c=>c.table==s.g.table))s.calls.push({id:s.next++,table:s.g.table,at:Date.now(),st:"new"})});
+ toast("Manager has been notified");if(narrow())setTimeout(()=>go("manager"),900);
+};
+
+/* manager */
+function beep(){try{const a=beep.a??=new AudioContext();if(a.state!="running")return;[0,.18].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.15);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.16)})}catch(e){}}
+addEventListener("pointerdown",()=>{try{(beep.a??=new AudioContext()).resume()}catch(e){}});
+function drawM(s){
+ const w=inLine(s),free=CAP.map((_,i)=>i+1).filter(t=>!s.busy.includes(t)),fresh=s.calls.filter(c=>c.st=="new"),top=Math.max(0,...s.calls.map(c=>c.id));
+ if(rang!==null&&top>rang)beep();rang=Math.max(rang??0,top);
+ $("mn").hidden=!fresh.length;$("mn").textContent=fresh.length;
+ $("alerts").innerHTML=s.calls.map(c=>`<div class="alert ${c.st}"><div><b>Table ${c.table} ${c.st=="new"?"is calling a waiter":"waiter sent"}</b><small>${ago(c.at)}</small></div><button data-call="${c.id}">${c.st=="new"?"Send waiter":"Done"}</button></div>`).join("");
+ $("wh").textContent="Waiting list ("+w.length+")";
+ $("line").innerHTML=w.length?w.map((p,i)=>{const fit=free.find(t=>CAP[t-1]>=p.size)??free[0];return `<div class="party"><div><b>${i+1}. ${esc(p.name)}</b>${p.id==s.g.wid?'<span class="you">Guest phone</span>':""}<small>${people(p.size)} · ${ago(p.at)}</small></div><div class="do">${free.length?`<select id="st${p.id}" aria-label="Table for ${esc(p.name)}">${free.map(t=>`<option value="${t}"${t==fit?" selected":""}>Table ${t} (${CAP[t-1]} seats)</option>`).join("")}</select><button data-seat="${p.id}">Seat</button>`:"<small>No table free</small>"}</div></div>`}).join(""):`<p class="hint">No one is waiting.</p>`;
+ $("floor").innerHTML=CAP.map((c,i)=>{const t=i+1;return s.busy.includes(t)?`<button data-free="${t}" aria-label="Table ${t} is busy. Mark it free"><b>${t}</b>Busy</button>`:`<div><b>${t}</b>Free · ${c}</div>`}).join("");
+}
+$("alerts").onclick=e=>{const b=e.target.closest("[data-call]");if(!b)return;let t;up(s=>{const c=s.calls.find(c=>c.id==b.dataset.call);if(!c)return;if(c.st=="new"){c.st="sent";t="Waiter sent to table "+c.table}else s.calls=s.calls.filter(x=>x!=c)});if(t)toast(t)};
+$("line").onclick=e=>{
+ const b=e.target.closest("[data-seat]");if(!b)return;const id=+b.dataset.seat,t=+$("st"+id).value;let mine,name;
+ up(s=>{const p=s.q.find(p=>p.id==id);if(!p||p.st!="wait"||s.busy.includes(t))return;p.st="seated";p.table=t;p.seatedAt=Date.now();name=p.name;s.busy.push(t);mine=s.g.wid==id;if(mine){s.g.table=t;s.g.seated=true}});
+ if(name)toast(name+": table "+t+" is ready");
+ if(mine){setMode("wait");if(narrow())setTimeout(()=>go("guest"),900)}
+};
+$("floor").onclick=e=>{const b=e.target.closest("[data-free]");if(!b)return;const t=+b.dataset.free;let mine;up(s=>{s.busy=s.busy.filter(x=>x!=t);s.calls=s.calls.filter(c=>c.table!=t);mine=s.g.seated&&s.g.table==t;if(mine)s.g={id:s.g.id+1,wid:0,table:1,seated:false}});if(mine){cart={};setMode("wait")}toast("Table "+t+" is free")};
+$("reset").onclick=()=>{cart={};rang=null;up(s=>Object.assign(s,seed()));setMode("wait");toast("Demo restarted")};
+
+/* kitchen */
+function drawK(s){
+ const o=s.orders.filter(x=>x.st!=="Served"),fresh=o.filter(x=>x.st=="New").length;
  $("kn").hidden=!fresh;$("kn").textContent=fresh;
- $("tix").innerHTML=o.length?o.map(x=>{const nx=ST[ST.indexOf(x.st)+1];return `<div class="tk ${x.st}"><header><h3>${esc(x.table)}</h3><span>#${x.no} · ${ago(x.at)}</span></header><ul>${x.items.map(([n,q])=>`<li><b>${q}×</b>${esc(n)}</li>`).join("")}</ul><div class="act"><button data-no="${x.no}">${x.st=="New"?"Start preparing":x.st=="Preparing"?"Mark ready":"Mark served"}</button></div></div>`}).join(""):`<div class="none">No open orders. Place one from the guest phone and it lands here with the table number.</div>`;
+ $("tix").innerHTML=o.length?o.map(x=>`<div class="tk ${x.st}"><header><h3>Table ${x.table}</h3><span>#${x.no} · ${ago(x.at)}</span></header><ul>${x.items.map(([n,q])=>`<li><b>${q}×</b>${esc(n)}</li>`).join("")}</ul><div class="act"><button data-no="${x.no}">${x.st=="New"?"Accept order":x.st=="Preparing"?"Mark ready":"Mark served"}</button></div></div>`).join(""):`<div class="none">No open orders. Place one from the guest phone and it lands here with the table number.</div>`;
 }
-$("tix").onclick=e=>{const b=e.target.closest("[data-no]");if(!b)return;const o=load().slice(),x=o.find(x=>x.no==b.dataset.no);x.st=ST[ST.indexOf(x.st)+1];save(o);drawAll();if(x.st=="Ready")toast(x.table+" is ready to serve")};
-$("clear").onclick=()=>{save([]);mine=null;drawAll()};
-function drawB(){
- const o=load()[0];
- if(!o){$("wa").innerHTML=`<div class="bub">Hi! Place an order on the guest phone and your bill will show up here.<time>now</time></div>`;return}
- const sub=o.items.reduce((a,[,q,p])=>a+p*q,0),g=Math.round(sub*.05);
- $("wa").innerHTML=`<div class="bub"><div class="head">Brew House · ${esc(o.table)}</div><div style="color:var(--mut);font-size:13px">Order #${o.no} · ${esc(o.time)}</div><table>${o.items.map(([n,q,p])=>`<tr><td>${q} × ${esc(n)}</td><td>${rs(p*q)}</td></tr>`).join("")}<tr><td>GST 5%</td><td>${rs(g)}</td></tr><tr class="tot"><td>Total</td><td>${rs(sub+g)}</td></tr></table>Thank you for visiting! See you again soon.<time>${esc(o.time)} ✓✓</time></div>`;
+$("tix").onclick=e=>{const b=e.target.closest("[data-no]");if(!b)return;let t;up(s=>{const x=s.orders.find(x=>x.no==b.dataset.no);x.st=ST[ST.indexOf(x.st)+1];x[x.st]=Date.now();t="Table "+x.table+": order "+{Preparing:"accepted",Ready:"ready to serve",Served:"served"}[x.st]});toast(t)};
+
+/* whatsapp preview */
+function drawB(s){
+ const g=s.g,m=[],p=s.q.find(p=>p.id==g.wid),bub=(t,h)=>m.push([t,`<div class="bub">${h}<time>${clock(t)} ✓✓</time></div>`]);
+ if(p){bub(p.at,`Hi ${esc(p.name)}, you are on the Brew House waiting list for ${people(p.size)}. We will message you when your table is ready.`);if(p.seatedAt)bub(p.seatedAt,`<div class="head">Your table is ready</div>${esc(p.name)}, please come to the front desk. You are at Table ${p.table}.`)}
+ for(const o of s.orders.filter(o=>o.g==g.id)){
+  if(o.Preparing)bub(o.Preparing,`Order #${o.no} is accepted. The kitchen has started preparing it.`);
+  if(o.Served){const sub=o.items.reduce((a,[,q,p])=>a+p*q,0),x=Math.round(sub*.05);bub(o.Served,`<div class="head">Brew House · Table ${o.table}</div><div style="color:var(--mut);font-size:13px">Bill for order #${o.no}</div><table>${o.items.map(([n,q,p])=>`<tr><td>${q} × ${esc(n)}</td><td>${rs(p*q)}</td></tr>`).join("")}<tr><td>GST 5%</td><td>${rs(x)}</td></tr><tr class="tot"><td>Total</td><td>${rs(sub+x)}</td></tr></table>Thank you for visiting! See you again soon.`)}
+ }
+ $("wa").innerHTML=m.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join("")||`<div class="bub">Join the waiting list or place an order on the guest phone. The messages show up here.</div>`;
+ $("wa").scrollTop=1e6;
 }
-function drawAll(){drawItems();drawTrack();drawK();drawB()}
+function drawAll(){const s=load();drawWait(s);drawItems(s);drawTrack(s);drawM(s);drawK(s);drawB(s)}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
-function go(v){
- view=v;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.v==v);
- for(const p of ["menu","kitchen","bill"])$("p-"+p).classList.toggle("on",p==v);
- if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
- if(innerWidth<1100)document.querySelector(".tabs").scrollIntoView({block:"start"});
+function go(v,jump=true){
+ if(v=="wait"||v=="menu"){setMode(v);v="guest"}
+ for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.v==v);
+ for(const p of ["guest","manager","kitchen","bill"])$("p-"+p).classList.toggle("on",p==v);
+ if(jump){history.replaceState(null,"","#"+v);if(narrow())document.querySelector(".stage").scrollIntoView({block:"start"})}
 }
+const fromHash=()=>{const h=location.hash.slice(1);if(["wait","menu","guest","manager","kitchen","bill"].includes(h))go(h,false)};
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)};
 addEventListener("storage",e=>{if(e.key==K)drawAll()});
 if(bc)bc.onmessage=drawAll;
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["menu","kitchen","bill"].includes(h))go(h)});
-setInterval(drawK,30000);
-drawCats();drawAll();
-const h=location.hash.slice(1);
-if(["kitchen","bill"].includes(h))go(h);
+addEventListener("hashchange",fromHash);
+setInterval(()=>{if(document.activeElement?.tagName!="SELECT")drawAll()},30000);
+drawCats();drawAll();fromHash();
 }
 </script>
 </body>
