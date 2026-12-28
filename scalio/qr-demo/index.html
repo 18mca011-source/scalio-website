@@ -250,6 +250,7 @@ input:focus-visible{outline:0;border-bottom:2px solid var(--acc)}
 <section class="cta"><div class="wrap"><div><h2>Put this in your restaurant.</h2><p>We set it up with your menu, your tables and your name on it. Akshi, Founder, Scalio</p></div><a class="pill" href="https://calendly.com/jainakshi91/30min">Book a call</a></div></section>
 <script>
 {
+const CUR={us:["$",22,"Tax"],uk:["£",30,"VAT"],ae:["AED ",8,"VAT"]}[new URLSearchParams(location.search).get("c")]||["₹",1,"GST"],px=p=>Math.round(p/CUR[1]);
 const BASE=()=>[
  ["Coffee","Cappuccino",160,"Double shot, velvety milk foam","1572442388796-11668a67e53d"],
  ["Coffee","Iced latte",180,"Chilled milk over espresso","1517701550927-30cf4ba1dba5"],
@@ -259,8 +260,8 @@ const BASE=()=>[
  ["Food","Grilled sandwich",210,"Toasted, with mint mayo","1528735602780-2552fd46c7af"],
  ["Dessert","Chocolate brownie",180,"Warm, dark and fudgy","1606313564200-e75d5e30476c"],
  ["Dessert","Berry cheesecake",220,"Baked, single slice","1533134242443-d4fd215305ad"]
-].map(([c,n,p,d,u],id)=>({id,c,n,p,d,img:`https://images.unsplash.com/photo-${u}?w=640&h=480&fit=crop&q=75`,on:true}));
-const KEY="scalio-demo-menu-2",NKEY="scalio-demo-name";let rname="Brew House";try{rname=localStorage.getItem(NKEY)||rname}catch(e){}
+].map(([c,n,p,d,u],id)=>({id,c,n,p:px(p),d,img:`https://images.unsplash.com/photo-${u}?w=640&h=480&fit=crop&q=75`,on:true}));
+const KEY="scalio-demo-menu-2"+(CUR[1]>1?CUR[0].trim():""),NKEY="scalio-demo-name";let rname="Brew House";try{rname=localStorage.getItem(NKEY)||rname}catch(e){}
 let M;try{M=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(M))M=BASE();
 const keep=()=>{drawGal();try{localStorage.setItem(KEY,JSON.stringify(M));return true}catch(e){return false}};
 const item=id=>M.find(m=>m.id==id),cats=()=>[...new Set(M.map(m=>m.c))];
@@ -269,7 +270,7 @@ const STEPS=[["Waiting list","Guest joins"],["Table ready","Manager gives it"],[
 const CAP=[4,2,2,4,4,4,4,4,6,6,6,8],HUE=["#c2410c","#1d5fbf","#171513","#2c8a3d","#7447c9","#b07908"];
 const WA='<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1fa855"/><path d="M8 24l1.200-4.300A8 8 0 1 1 12.300 22.800z" fill="#fff"/></svg>';
 const $=id=>document.getElementById(id);
-const rs=n=>"₹"+n.toLocaleString("en-IN");
+const rs=n=>CUR[0]+n.toLocaleString("en-IN");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ppl=n=>n+(n==1?" person":" people"),sum=o=>o.reduce((a,[,q,p])=>a+q*p,0);
 const ini=n=>esc(n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase());
@@ -279,13 +280,13 @@ const fresh=()=>({me:null,o:null,call:null,no:104,guests:[
   {id:1,name:"Rohan Shah",size:2,wait:11},{id:2,name:"Mehta family",size:5,wait:6},
   {id:3,name:"Ananya Rao",size:4,wait:0,table:6},{id:4,name:"Kabir Singh",size:3,wait:0,table:8}],
  busy:[2,3,5,6,7,8,9,10,11],
- orders:[{no:102,table:6,st:1,min:7,items:[["Farmhouse pizza",1,320],["Iced latte",2,180]]},{no:103,table:8,st:1,min:4,items:[["Grilled sandwich",2,210]]}]});
+ orders:[{no:102,table:6,st:1,min:7,items:[["Farmhouse pizza",1,px(320)],["Iced latte",2,px(180)]]},{no:103,table:8,st:1,min:4,items:[["Grilled sandwich",2,px(210)]]}]});
 const queue=()=>s.guests.filter(g=>!g.table);
 const step=()=>!s.me?1:!s.me.table?2:!s.o?3:[4,4,5,6][s.o.st];
 const join=(name,size)=>{s.me={id:9,name,size,wait:0};s.guests.push(s.me)};
 const seat=(g,t)=>{g.table=t;s.busy.push(t)};
 const order=items=>{s.o={no:s.no++,table:s.me.table,st:0,min:0,items};s.orders.unshift(s.o)};
-function build(n){s=fresh();cart={};cat=cats()[0];size=2;if(n>1)join("Priya Nair",2);if(n>2)seat(s.me,1);if(n>3){const on=M.filter(m=>m.on),a=on.find(m=>m.id===0)||on[0],b=on.find(m=>m.id===3&&m!=a)||on.find(m=>m!=a);order(a?[[a.n,2,a.p],...(b?[[b.n,1,b.p]]:[])]:[["Cappuccino",2,160]]);s.o.st=[0,2,3][n-4]}}
+function build(n){s=fresh();cart={};cat=cats()[0];size=2;if(n>1)join("Priya Nair",2);if(n>2)seat(s.me,1);if(n>3){const on=M.filter(m=>m.on),a=on.find(m=>m.id===0)||on[0],b=on.find(m=>m.id===3&&m!=a)||on.find(m=>m!=a);order(a?[[a.n,2,a.p],...(b?[[b.n,1,b.p]]:[])]:[["Cappuccino",2,px(160)]]);s.o.st=[0,2,3][n-4]}}
 function jump(n){edit=null;last=last&&-1;build(n);draw()}
 
 function say(n){return view=="menu"?"Change a price or add an item. The guest's phone updates straight away.":s.call=="new"?"Table "+s.me.table+" needs a waiter. Tap <b>Send waiter</b> on the dashboard.":s.call=="sent"?"The guest can see that a waiter is on the way.":[
@@ -331,11 +332,11 @@ function drawMenu(){
  $("main").innerHTML=`<div class="mh"><div><h2>Menu</h2><p>${M.length} items. Type a new price and guests see it at once.</p></div>${e?"":'<button class="pill" data-m="new">Add item</button>'}</div>
  ${e?"":`<div class="name"><label for="rn">Restaurant name<input id="rn" maxlength="24" autocomplete="off" value="${esc(rname)}"></label><p>Type a client's name here and every screen changes to it.</p></div>`}
  ${e?`<form class="form" id="mf" novalidate><h3>${e.id==null?"New item":"Edit item"}</h3>
-  <label for="fn">Name<input id="fn" maxlength="40" autocomplete="off" value="${esc(e.n||"")}"></label><label for="fp">Price in ₹<input id="fp" inputmode="numeric" maxlength="5" autocomplete="off" value="${e.p||""}"></label>
+  <label for="fn">Name<input id="fn" maxlength="40" autocomplete="off" value="${esc(e.n||"")}"></label><label for="fp">Price in ${CUR[0].trim()}<input id="fp" inputmode="numeric" maxlength="5" autocomplete="off" value="${e.p||""}"></label>
   <label for="fc">Category<input id="fc" maxlength="20" list="cl" autocomplete="off" value="${esc(e.c||"")}"></label><datalist id="cl">${cats().map(c=>`<option value="${esc(c)}">`).join("")}</datalist><label for="fd">Short description<input id="fd" maxlength="60" autocomplete="off" value="${esc(e.d||"")}"></label>
   <label for="ff">Photo${e.img?" (choose to replace)":""}<input id="ff" type="file" accept="image/*"></label>
   <p class="err" id="fe" role="alert" hidden></p><div class="ends"><button class="pill">${e.id==null?"Add to menu":"Save changes"}</button><button type="button" class="ghost" data-m="cancel">Cancel</button>${e.id==null?"":`<button type="button" class="link" data-on="${e.id}">${e.on?"Mark sold out":"Mark available"}</button><button type="button" class="link" data-m="del">Remove item</button>`}</div></form>`:""}
- <table class="menu"><thead><tr><th>Item</th><th class="h">Category</th><th>Price</th><th class="h">Available</th><th></th></tr></thead><tbody>${M.map(m=>`<tr class="${m.on?"":"off"}"><td><div class="who">${pic(m,"th")}<span>${esc(m.n)}<small>${m.on?esc(m.d):"Sold out"}</small></span></div></td><td class="h">${esc(m.c)}</td><td><label class="price" style="margin:0;color:inherit">₹<input inputmode="numeric" maxlength="5" value="${m.p}" data-price="${m.id}" aria-label="Price of ${esc(m.n)}"></label></td><td class="h"><button class="sw" role="switch" aria-checked="${m.on}" data-on="${m.id}" aria-label="${esc(m.n)} available"></button></td><td><button class="link" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></td></tr>`).join("")}</tbody></table>
+ <table class="menu"><thead><tr><th>Item</th><th class="h">Category</th><th>Price</th><th class="h">Available</th><th></th></tr></thead><tbody>${M.map(m=>`<tr class="${m.on?"":"off"}"><td><div class="who">${pic(m,"th")}<span>${esc(m.n)}<small>${m.on?esc(m.d):"Sold out"}</small></span></div></td><td class="h">${esc(m.c)}</td><td><label class="price" style="margin:0;color:inherit">${CUR[0]}<input inputmode="numeric" maxlength="5" value="${m.p}" data-price="${m.id}" aria-label="Price of ${esc(m.n)}"></label></td><td class="h"><button class="sw" role="switch" aria-checked="${m.on}" data-on="${m.id}" aria-label="${esc(m.n)} available"></button></td><td><button class="link" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></td></tr>`).join("")}</tbody></table>
  <p style="margin-top:16px"><button class="link mut" data-m="reset">Reset to the sample</button></p>`;
 }
 const num=v=>/^\d{1,5}$/.test(v.trim())&&+v>0?+v:0;
@@ -353,11 +354,11 @@ function phoneHTML(n,peek){
   const x=o.st,sub=sum(o.items),g=Math.round(sub*.05);
   h=`<p class="mut">Order #${o.no} · Table ${t}</p><h2>${["Sent to the kitchen","Being prepared","Ready, on its way","Enjoy your meal"][x]}</h2>
   ${x<3?`<ol class="track">${["Order sent","Accepted by the kitchen","Order ready","At your table"].map((a,i)=>`<li class="${i<=x?"ok":""}${i==x?" cur":""}">${a}</li>`).join("")}</ol>`:'<div style="height:18px"></div>'}
-  <div class="bill">${o.items.map(([a,q,p])=>`<div><span>${q} × ${esc(a)}</span><span>${rs(p*q)}</span></div>`).join("")}${x==3?`<div class="mut"><span>GST 5%</span><span>${rs(g)}</span></div><div class="t"><span>Total</span><span>${rs(sub+g)}</span></div>`:""}</div>
+  <div class="bill">${o.items.map(([a,q,p])=>`<div><span>${q} × ${esc(a)}</span><span>${rs(p*q)}</span></div>`).join("")}${x==3?`<div class="mut"><span>${CUR[2]} 5%</span><span>${rs(g)}</span></div><div class="t"><span>Total</span><span>${rs(sub+g)}</span></div>`:""}</div>
   <div class="btns"><button class="full ${s.call?"":x==3?"act":"ghost"}" data-a="call"${s.call?" disabled":""}>${!s.call?"Call waiter":s.call=="new"?"Manager has been told":"Waiter is on the way"}</button>${x==3?'<button class="full ghost" data-a="more">Order more</button>':""}</div>`;
  }
  const c=bag(),k=c.reduce((a,x)=>a+x[1],0);
- return BAR+(msg&&!peek?`<div class="note">${WA}<div><b>WhatsApp · ${esc(rname)}</b>${msg}</div></div>`:"")+`<div class="body">${h}</div>`+(n==3&&k?`<div class="cart"><div><b>${rs(sum(c))}</b><small>${k+(k==1?" item":" items")}, plus GST</small></div><button class="act" data-a="place">Place order</button></div>`:"");
+ return BAR+(msg&&!peek?`<div class="note">${WA}<div><b>WhatsApp · ${esc(rname)}</b>${msg}</div></div>`:"")+`<div class="body">${h}</div>`+(n==3&&k?`<div class="cart"><div><b>${rs(sum(c))}</b><small>${k+(k==1?" item":" items")}, plus ${CUR[2]}</small></div><button class="act" data-a="place">Place order</button></div>`:"");
 }
 const BAR='<div class="sb" aria-hidden="true"><span>7:42</span><svg viewBox="0 0 46 13" fill="currentColor"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="21" y="1.500" width="21" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="23" y="3.500" width="14" height="6" rx="1.500"/><rect x="43.500" y="4.500" width="2" height="4" rx="1"/></svg></div>';
 const GAL=[["Joins the waiting list","Name, number, and how many people. That is all."],["Sees their place","They can wait outside. The phone tells them when it is time."],["Orders from the table","Photos, prices and a cart, at their own table."],["Follows the order","From sent, to accepted, to ready."],["Calls a waiter","One tap, and you get the table number."],["Gets the bill","On the screen and on WhatsApp."]];
